@@ -74,16 +74,6 @@ body {
 .header h1 { font-size:20px; font-weight:800; letter-spacing:-.025em; line-height:1.2; background:linear-gradient(135deg, var(--g-blue) 0%, var(--g-green) 40%, var(--g-yellow) 70%, var(--g-red) 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; background-size:200% auto; animation:gradientShift 6s ease infinite; }
 .header .subtitle { font-size:12px; color:var(--text-secondary); margin-top:5px; font-weight:500; }
 
-.job-closed-banner { position:fixed; inset:0; z-index:120; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(32,33,36,.55); backdrop-filter:blur(12px); animation:fadeIn .4s ease; }
-.job-closed-banner.hidden { display:none !important; }
-.job-closed-card { max-width:400px; width:100%; border-radius:26px; padding:34px 26px; text-align:center; background:linear-gradient(135deg, rgba(255,255,255,.97), rgba(255,255,255,.85)); border:2px solid rgba(234,67,53,.35); box-shadow:0 24px 70px rgba(234,67,53,.4), 0 1px 0 rgba(255,255,255,1) inset; animation:bounceIn .6s cubic-bezier(.34,1.56,.64,1), pulseBig 2.6s ease-in-out infinite .6s; }
-.job-closed-icon { width:76px; height:76px; margin:0 auto 18px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg, var(--g-red), var(--g-red-dark)); box-shadow:0 10px 30px rgba(234,67,53,.4), 0 1px 0 rgba(255,255,255,.4) inset; animation:floaty 3s ease-in-out infinite; }
-.job-closed-icon svg { width:40px; height:40px; stroke:#fff; stroke-width:2.2; fill:none; }
-.job-closed-card h2 { font-size:22px; font-weight:800; margin-bottom:10px; background:linear-gradient(135deg, var(--g-red-dark), var(--g-red)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
-.job-closed-card p { font-size:13px; color:var(--text-secondary); line-height:1.7; margin-bottom:20px; }
-.job-closed-card .close-info { font-size:12px; font-weight:700; color:var(--g-red-dark); padding:10px 14px; border-radius:12px; margin-bottom:20px; background:var(--g-red-pale); border:1px solid rgba(242,139,130,.5); line-height:1.6; word-break:break-word; }
-.job-closed-card .btn-ok { width:100%; padding:13px; border-radius:14px; border:none; cursor:pointer; background:linear-gradient(135deg, var(--g-blue), var(--g-blue-dark)); color:#fff; font-weight:800; font-size:14px; font-family:inherit; box-shadow:0 8px 22px rgba(66,133,244,.35), 0 1px 0 rgba(255,255,255,.4) inset; transition:all .2s; }
-.job-closed-card .btn-ok:hover { transform:translateY(-1px); box-shadow:0 12px 28px rgba(66,133,244,.45); }
 
 .tab-bar { display:flex; gap:4px; margin-bottom:24px; padding:5px; border-radius:16px; position:relative; z-index:2; background:linear-gradient(135deg, rgba(255,255,255,.6), rgba(255,255,255,.22)); backdrop-filter:blur(22px) saturate(180%); -webkit-backdrop-filter:blur(22px) saturate(180%); border:1px solid rgba(255,255,255,.85); box-shadow:0 1px 0 rgba(255,255,255,.95) inset, 0 -1px 0 rgba(255,255,255,.3) inset, 0 6px 20px rgba(60,64,67,.06); overflow-x:auto; scrollbar-width:none; }
 .tab-bar::-webkit-scrollbar { display:none; }
@@ -479,6 +469,33 @@ body {
 @keyframes labelFocus { from { color:var(--text); } to { color:var(--g-blue-dark); } }
 .form-group input:focus + .input-focus-bar,
 .form-group textarea:focus + .input-focus-bar { width:100%; }
+
+/* ===== Setoran ditutup: toast peringatan + menu Setor redup (tanpa overlay) ===== */
+.toast-modern.warn::before { background:linear-gradient(180deg, var(--g-yellow), var(--g-red)); }
+.toast-modern.warn::after { background:linear-gradient(90deg, var(--g-yellow), var(--g-red)); }
+.toast-modern.warn .toast-icon { background:linear-gradient(135deg, var(--g-yellow), var(--g-red)); }
+.bottom-nav .tab-btn.is-closed { filter:saturate(.3); opacity:.7; }
+
+/* ===== Transisi swipe antar menu ===== */
+@keyframes swipeInFromRight { from { opacity:0; transform:translateX(28px); } to { opacity:1; transform:none; } }
+@keyframes swipeInFromLeft { from { opacity:0; transform:translateX(-28px); } to { opacity:1; transform:none; } }
+
+/* ===== Pilihan metode withdraw (kartu Liquid Glass) ===== */
+.wd-method-grid { display:grid; grid-template-columns:repeat(6, 1fr); gap:10px; position:relative; z-index:2; }
+.wd-method-card { grid-column:span 2; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:9px 6px 8px; min-width:0; border-radius:18px; cursor:pointer; font-family:inherit; color:var(--text-secondary); -webkit-tap-highlight-color:transparent; border:1.5px solid rgba(255,255,255,.9); background:linear-gradient(135deg, rgba(255,255,255,.78) 0%, rgba(255,255,255,.34) 55%, rgba(255,255,255,.6) 100%); backdrop-filter:blur(18px) saturate(180%); -webkit-backdrop-filter:blur(18px) saturate(180%); box-shadow:0 1px 0 rgba(255,255,255,.95) inset, 0 -1px 0 rgba(255,255,255,.3) inset, 0 6px 18px rgba(60,64,67,.08); transition:transform .28s cubic-bezier(.34,1.56,.64,1), box-shadow .25s ease, border-color .25s ease, background .25s ease; }
+.wd-method-card:nth-child(n+4) { grid-column:span 3; }
+.wd-method-card:active { transform:scale(.95); }
+.wd-method-img { width:100%; height:44px; display:flex; align-items:center; justify-content:center; border-radius:12px; background:#fff; overflow:hidden; box-shadow:0 1px 0 rgba(255,255,255,1) inset, 0 2px 8px rgba(60,64,67,.08); }
+.wd-method-img img { max-width:86%; max-height:86%; width:auto; height:auto; object-fit:contain; pointer-events:none; user-select:none; -webkit-user-drag:none; }
+.wd-method-img.img-fail img { display:none; }
+.wd-method-img.img-fail::after { content:attr(data-name); font-size:13px; font-weight:800; color:var(--g-blue-dark); }
+.wd-method-name { font-size:10.5px; font-weight:700; letter-spacing:.04em; }
+.wd-check { position:absolute; top:6px; right:6px; width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg, var(--g-blue), var(--g-blue-dark)); box-shadow:0 3px 8px rgba(66,133,244,.45); transform:scale(0); opacity:0; transition:transform .3s cubic-bezier(.34,1.56,.64,1), opacity .2s ease; }
+.wd-check svg { width:11px; height:11px; stroke:#fff; stroke-width:3.2; fill:none; }
+.wd-method-card.active { color:var(--g-blue-dark); border-color:var(--g-blue); background:linear-gradient(135deg, rgba(255,255,255,.92) 0%, rgba(232,240,254,.75) 100%); box-shadow:0 0 0 3px rgba(66,133,244,.20), 0 10px 26px rgba(66,133,244,.26), 0 1px 0 rgba(255,255,255,1) inset; transform:translateY(-2px) scale(1.03); animation:wdPick .45s cubic-bezier(.34,1.56,.64,1); }
+.wd-method-card.active .wd-check { transform:scale(1); opacity:1; }
+@keyframes wdPick { 0% { transform:scale(.94); } 60% { transform:translateY(-3px) scale(1.07); } 100% { transform:translateY(-2px) scale(1.03); } }
+@media (max-width:360px) { .wd-method-img { height:38px; } .wd-method-name { font-size:9.5px; } }
 </style>
 <title>KirimGmail</title>
 
@@ -490,7 +507,7 @@ body {
 <meta property="og:description" content="Setor Sekarang Dan Dapatkan Rewards">
 <meta property="og:image" content="https://cdn.imagetourls.com/uploads/tyImg/2fyzJgn4.jpg">
 <meta property="og:image:alt" content="KirimGmail">
-<meta property="og:url" content="https://www.kirimgmail.my.id/">
+<meta property="og:url" content="https://kirimgmail.my.id/">
 <meta property="og:site_name" content="KirimGmail">
 
 <!-- TWITTER CARD -->
@@ -502,18 +519,6 @@ body {
 <body>
 <div class="loading-overlay" id="loadingOverlay">
     <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg> Memuat...
-</div>
-
-<div class="job-closed-banner hidden" id="jobClosedBanner">
-    <div class="job-closed-card">
-        <div class="job-closed-icon">
-            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-        </div>
-        <h2>JOB DITUTUP</h2>
-        <p>Maaf, saat ini setoran sedang ditutup sementara. Silakan cek kembali nanti ya.</p>
-        <div class="close-info hidden" id="jobCloseInfo"></div>
-        <button class="btn-ok" onclick="document.getElementById('jobClosedBanner').classList.add('hidden')">Mengerti</button>
-    </div>
 </div>
 
 <div class="container" id="authPage">
@@ -568,7 +573,7 @@ body {
         </div>
         <div class="saldo-value" id="saldoValue">Rp0</div>
         <div class="saldo-sub">
-            <span>Rate : Rp5.000 / Gmail</span>
+            <span>Rate : <span class="js-rate">Rp5.000</span> / Gmail</span>
             <button class="btn-history-inline" onclick="event.stopPropagation(); openBalHistory();">
                 <svg viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 Riwayat
@@ -670,14 +675,14 @@ body {
             </div>
             <div id="setorClosedHint" class="setor-closed-hint">
                 <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-                <span>Mohon Maaf Setoran Sedang Tutup. Silakan coba lagi nanti.</span>
+                <span>Setoran sedang ditutup oleh admin.</span>
             </div>
             <div id="slotInfo" class="slot-info"><span id="slotInfoText">Tersisa 0 Slot</span><small id="slotInfoSub"></small></div>
             <div class="form-group">
                 <label>Setoran Gmail</label>
                 <textarea id="contentText" placeholder="email1@gmail.com&#10;email2@gmail.com&#10;email3@gmail.com"></textarea>
                 <div class="setor-hint">
-                    Bisa setor <strong>banyak email sekaligus</strong>. Tulis <strong>1 email per baris</strong>. Hanya <strong>@gmail.com</strong> yang valid. Reward <strong>Rp5.000</strong> per email yang disetujui.
+                    Bisa setor <strong>banyak email sekaligus</strong>. Tulis <strong>1 email per baris</strong>. Hanya <strong>@gmail.com</strong> yang valid. Reward <strong class="js-rate">Rp5.000</strong> per email yang disetujui.
                 </div>
             </div>
             <button class="btn" id="btnSubmit" onclick="submitContent()"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg> Kirim Setoran</button>
@@ -705,7 +710,7 @@ body {
                     <li style="margin-bottom:8px;">Setelah Gmail Disetujui Harap <strong style="color:var(--text);">Log Out Gmail</strong> Sebelum Melakukan Withdraw</li>
                     <li style="margin-bottom:8px;">Nama Gmail Tidak Boleh Terlalu Banyak <strong style="color:var(--text);">Huruf / Angka</strong> Yang Sama</li>
                 </ul>
-                <p style="margin-top:20px;font-size:12px;color:var(--text-muted); line-height:1.6;">Reward <strong style="color:var(--g-blue-dark);">Rp5.000</strong> Pergmail Yang Disetujui.</p>
+                <p style="margin-top:20px;font-size:12px;color:var(--text-muted); line-height:1.6;">Reward <strong class="js-rate" style="color:var(--g-blue-dark);">Rp5.000</strong> Pergmail Yang Disetujui.</p>
             </div>
         </div>
     </div>
@@ -729,8 +734,35 @@ body {
             </div>
 
             <div class="form-group">
-                <label>Metode Withdraw</label>
-                <select id="wdMethodSelect" onchange="switchWdMethod(this.value)" style="width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.9);background:#fff;font:600 13px Inter,sans-serif;color:var(--text);">
+                <label id="wdMethodLabel">Metode Withdraw</label>
+                <div class="wd-method-grid" role="radiogroup" aria-labelledby="wdMethodLabel">
+                    <button type="button" class="wd-method-card active" role="radio" aria-checked="true" aria-label="DANA" data-method="dana" onclick="switchWdMethod('dana')">
+                        <span class="wd-method-img" data-name="DANA"><img src="https://cdn.imagetourls.com/image/YIX4Tqo5.jpg" alt="DANA" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('img-fail')"></span>
+                        <span class="wd-method-name"></span>
+                        <span class="wd-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                    </button>
+                    <button type="button" class="wd-method-card" role="radio" aria-checked="false" aria-label="SEABANK" data-method="seabank" onclick="switchWdMethod('seabank')">
+                        <span class="wd-method-img" data-name="SEABANK"><img src="https://cdn.imagetourls.com/image/i1YT5IMJ.png" alt="SEABANK" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('img-fail')"></span>
+                        <span class="wd-method-name"></span>
+                        <span class="wd-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                    </button>
+                    <button type="button" class="wd-method-card" role="radio" aria-checked="false" aria-label="BRI" data-method="bri" onclick="switchWdMethod('bri')">
+                        <span class="wd-method-img" data-name="BRI"><img src="https://cdn.imagetourls.com/image/1aIWQxitV.jpg" alt="BRI" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('img-fail')"></span>
+                        <span class="wd-method-name"></span>
+                        <span class="wd-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                    </button>
+                    <button type="button" class="wd-method-card" role="radio" aria-checked="false" aria-label="BCA" data-method="bca" onclick="switchWdMethod('bca')">
+                        <span class="wd-method-img" data-name="BCA"><img src="https://cdn.imagetourls.com/image/CSJDXXQ5.jpg" alt="BCA" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('img-fail')"></span>
+                        <span class="wd-method-name"></span>
+                        <span class="wd-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                    </button>
+                    <button type="button" class="wd-method-card" role="radio" aria-checked="false" aria-label="QRIS" data-method="qris" onclick="switchWdMethod('qris')">
+                        <span class="wd-method-img" data-name="QRIS"><img src="https://cdn.imagetourls.com/image/U2aZiYHX.jpg" alt="QRIS" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('img-fail')"></span>
+                        <span class="wd-method-name"></span>
+                        <span class="wd-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                    </button>
+                </div>
+                <select id="wdMethodSelect" onchange="switchWdMethod(this.value)" style="display:none" aria-hidden="true" tabindex="-1">
                     <option value="dana">DANA</option><option value="seabank">SEABANK</option>
                     <option value="bri">BRI</option><option value="bca">BCA</option><option value="qris">QRIS</option>
                 </select>
@@ -792,10 +824,6 @@ body {
         </div>
         <div class="acc-card">
             <div class="acc-row">
-                <span class="acc-row-label">Data Withdraw</span>
-                <span class="acc-row-val" id="accWallet">-</span>
-            </div>
-            <div class="acc-row">
                 <span class="acc-row-label">Saldo</span>
                 <span class="acc-row-val green" id="accSaldo">Rp0</span>
             </div>
@@ -805,7 +833,7 @@ body {
             </div>
             <div class="acc-row">
                 <span class="acc-row-label">Rate</span>
-                <span class="acc-row-val">Rp5.000 / email</span>
+                <span class="acc-row-val"><span class="js-rate">Rp5.000</span> / email</span>
             </div>
         </div>
         <div class="pw-card">
@@ -1008,7 +1036,11 @@ body {
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
-    const RATE = 5000;
+    // Rate dibaca dari Firebase (jobStatus/rate). Angka ini hanya cadangan bila admin belum pernah mengatur rate.
+    const DEFAULT_RATE = 5000;
+    let currentRate = DEFAULT_RATE;
+    function normalizeRate(v) { const n = Math.floor(Number(v)); return Number.isFinite(n) && n > 0 ? n : DEFAULT_RATE; }
+    function renderRate() { document.querySelectorAll('.js-rate').forEach(el => { el.textContent = formatRupiah(currentRate); }); }
 
     let currentUser = null;
     let userData = null;
@@ -1091,15 +1123,19 @@ body {
     }
 
     let toastTimeouts = new Map();
-    function showToast(title, message) {
+    function showToast(title, message, type) {
         const container = document.getElementById('toastContainer');
         if (!container) return;
         const toastId = 'toast-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
         const toast = document.createElement('div');
-        toast.className = 'toast-modern';
+        const isWarn = type === 'warn';
+        toast.className = 'toast-modern' + (isWarn ? ' warn' : '');
+        const iconSvg = isWarn
+            ? '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
+            : '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
         toast.id = toastId;
         toast.innerHTML = `
-            <div class="toast-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="toast-icon">${iconSvg}</div>
             <div class="toast-body">
                 <div class="toast-title">${escapeHtml(title)}</div>
                 <div class="toast-msg">${escapeHtml(message)}</div>
@@ -1420,21 +1456,6 @@ body {
         return jobOpenCache && !isSlotFull();
     }
 
-    function renderJobBanner() {
-        const banner = document.getElementById('jobClosedBanner');
-        const infoEl = document.getElementById('jobCloseInfo');
-        if (!banner || !infoEl) return;
-        if (!jobOpenCache) {
-            banner.classList.remove('hidden');
-            if (jobDataCache.reason) { infoEl.textContent = 'Alasan: ' + jobDataCache.reason; infoEl.classList.remove('hidden'); }
-            else infoEl.classList.add('hidden');
-        } else if (isSlotFull()) {
-            banner.classList.remove('hidden');
-            infoEl.textContent = 'Alasan: Target setoran sudah penuh.';
-            infoEl.classList.remove('hidden');
-        } else banner.classList.add('hidden');
-    }
-
     function renderSlotInfo() {
         const box = document.getElementById('slotInfo');
         if (!box) return;
@@ -1447,10 +1468,19 @@ body {
         box.classList.toggle('low', st.remaining > 0 && st.remaining <= Math.max(5, Math.ceil(st.target * 0.1)));
     }
 
+    function updateSetorNavState() {
+        const b = document.querySelector('#bottomNav .tab-btn[data-tab="submit"]');
+        if (b) b.classList.toggle('is-closed', !isSetoranOpen());
+    }
+
     function refreshSlotUi() {
         renderSlotInfo();
-        renderJobBanner();
         applyJobStateToForm();
+        updateSetorNavState();
+    }
+
+    function getSetorClosedMessage() {
+        return jobOpenCache ? 'Setoran sudah penuh (target tercapai).' : 'Setoran sedang ditutup oleh admin.';
     }
 
     function initJobStatusListener() {
@@ -1459,6 +1489,8 @@ body {
             const data = snap.val() || { open: true };
             jobDataCache = data;
             jobOpenCache = data.open !== false;
+            currentRate = normalizeRate(data.rate);
+            renderRate();
             refreshSlotUi();
         }, (err) => { console.warn('Job status listener error:', err); });
     }
@@ -1557,7 +1589,7 @@ body {
                 if (!stats[key]) stats[key] = { count: 0, reward: 0 };
                 const c = Number(sub.approvedCount) || (Array.isArray(sub.approvedEmails) ? sub.approvedEmails.length : 0);
                 stats[key].count += c;
-                stats[key].reward += c * (Number(sub.rate) || 5000);
+                stats[key].reward += c * (Number(sub.rate) || currentRate);
             }
         });
 
@@ -1659,8 +1691,8 @@ body {
         } else {
             const hintText = hint.querySelector('span');
             if (hintText) hintText.textContent = jobOpenCache
-                ? 'Mohon Maaf Setoran Sudah Penuh (target tercapai). Silakan tunggu info berikutnya.'
-                : 'Mohon Maaf Setoran Sedang Tutup. Silakan coba lagi nanti.';
+                ? 'Setoran sudah penuh (target tercapai). Silakan tunggu info berikutnya.'
+                : 'Setoran sedang ditutup oleh admin.';
             hint.classList.add('show');
             ta.disabled = true; btn.disabled = true;
             ta.classList.add('form-disabled');
@@ -2034,6 +2066,13 @@ body {
 
     window.switchWdMethod = function(method) {
         currentWdMethod = method;
+        document.querySelectorAll('.wd-method-card').forEach(c => {
+            const on = c.dataset.method === method;
+            c.classList.toggle('active', on);
+            c.setAttribute('aria-checked', on ? 'true' : 'false');
+        });
+        const methodSelect = document.getElementById('wdMethodSelect');
+        if (methodSelect && methodSelect.value !== method) methodSelect.value = method;
         const qrisForm = document.getElementById('wdQrisForm');
         const accountForm = document.getElementById('wdDanaForm');
         const labels = {dana:'Nomor DANA',seabank:'Nomor Rekening SeaBank',bri:'Nomor Rekening BRI',bca:'Nomor Rekening BCA'};
@@ -2074,16 +2113,23 @@ body {
         document.getElementById('qrisUploadBox').classList.remove('has-file');
     };
 
-    window.switchDash = function(tab) {
+    const TAB_ORDER = ['dashboard', 'history', 'submit', 'withdraw', 'account'];
+
+    window.switchDash = function(tab, dir) {
+        // Setoran ditutup: menu Setor tetap bisa dibuka, tetapi form dikunci (lihat applyJobStateToForm) dan muncul toast.
+        if (tab === 'submit' && !isSetoranOpen() && !blacklistCache) {
+            showToast('Setoran Ditutup', getSetorClosedMessage(), 'warn');
+        }
         document.querySelectorAll('#bottomNav .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
         const tabs = ['dashboardTab','historyTab','submitTab','withdrawTab','accountTab'];
+        const anim = dir === 'left' ? 'swipeInFromRight .32s ease' : dir === 'right' ? 'swipeInFromLeft .32s ease' : 'fadeInUp .4s ease';
         tabs.forEach(id => {
             const el = document.getElementById(id);
             if (id === tab + 'Tab') {
                 el.classList.remove('hidden');
                 el.style.animation = 'none';
                 void el.offsetWidth;
-                el.style.animation = 'fadeInUp .4s ease';
+                el.style.animation = anim;
             } else {
                 el.classList.add('hidden');
             }
@@ -2093,7 +2139,68 @@ body {
         if (tab === 'withdraw') { renderWdHistory(); updateWdUI(); }
         if (tab === 'submit') applyJobStateToForm();
         if (tab === 'account') populateAccount();
+        return true;
     };
+
+    // ===== Swipe kiri/kanan di seluruh area halaman =====
+    function swipeTab(step) {
+        const cur = TAB_ORDER.find(t => { const el = document.getElementById(t + 'Tab'); return el && !el.classList.contains('hidden'); });
+        let n = TAB_ORDER.indexOf(cur);
+        if (n < 0) return;
+        n += step;
+        if (n < 0 || n >= TAB_ORDER.length) return;
+        switchDash(TAB_ORDER[n], step > 0 ? 'left' : 'right');
+    }
+
+    function initSwipeNavigation() {
+        if (window.__swipeNavInit) return;
+        window.__swipeNavInit = true;
+        const MIN_X = 56, MAX_MS = 700, RATIO = 1.6, SCROLL_CANCEL = 14;
+        const SKIP = 'input, textarea, select, option, form, [contenteditable=""], [contenteditable="true"]';
+        let sx = 0, sy = 0, st = 0, tracking = false;
+
+        const navVisible = () => { const w = document.getElementById('bottomNavWrap'); return !!w && !w.classList.contains('hidden'); };
+        const modalOpen = () => !!document.querySelector('.lb-modal-overlay.show, .ref-modal-overlay.show, .bal-modal-overlay.show, .cs-modal-overlay.show, #rejectedEmailsModal:not(.hidden)');
+        const inHScroll = (el) => {
+            while (el && el !== document.body && el !== document.documentElement) {
+                if (el.scrollWidth > el.clientWidth + 2) {
+                    const ox = getComputedStyle(el).overflowX;
+                    if (ox === 'auto' || ox === 'scroll') return true;
+                }
+                el = el.parentElement;
+            }
+            return false;
+        };
+
+        document.addEventListener('touchstart', (e) => {
+            tracking = false;
+            if (e.touches.length !== 1 || !navVisible() || modalOpen()) return;
+            const t = e.target;
+            if (!(t instanceof Element) || t.closest(SKIP) || inHScroll(t)) return;
+            sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); tracking = true;
+        }, { passive: true });
+
+        document.addEventListener('touchmove', (e) => {
+            if (!tracking) return;
+            const dx = Math.abs(e.touches[0].clientX - sx), dy = Math.abs(e.touches[0].clientY - sy);
+            if (dy > SCROLL_CANCEL && dy > dx) tracking = false; // pengguna sedang scroll vertikal
+        }, { passive: true });
+
+        document.addEventListener('touchend', (e) => {
+            if (!tracking) return;
+            tracking = false;
+            const p = e.changedTouches[0];
+            const dx = p.clientX - sx, dy = p.clientY - sy;
+            if (Date.now() - st > MAX_MS) return;
+            if (Math.abs(dx) < MIN_X || Math.abs(dx) < Math.abs(dy) * RATIO) return;
+            const sel = window.getSelection && window.getSelection();
+            if (sel && String(sel).length > 0) return; // sedang memilih teks
+            swipeTab(dx < 0 ? 1 : -1);
+        }, { passive: true });
+
+        document.addEventListener('touchcancel', () => { tracking = false; }, { passive: true });
+    }
+    initSwipeNavigation();
 
     function statusBadge(status) {
         if (status === 'approved') return `<span class="badge-approved"><svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor;stroke-width:2.5;fill:none"><polyline points="20 6 9 17 4 12"/></svg> Disetujui</span>`;
@@ -2228,7 +2335,7 @@ body {
         const btn = document.getElementById('btnSubmit');
         const status = document.getElementById('submitStatus');
         if (blacklistCache) { status.textContent = 'Akun kamu di-blacklist: ' + (blacklistCache.reason || 'Hubungi admin'); status.className = 'status show error'; return; }
-        if (!jobOpenCache) { status.textContent = 'Mohon Maaf Setoran Sedang Tutup'; status.className = 'status show error'; return; }
+        if (!jobOpenCache) { status.textContent = 'Setoran sedang ditutup oleh admin.'; status.className = 'status show error'; showToast('Setoran Ditutup', 'Setoran sedang ditutup oleh admin.', 'warn'); return; }
         if (isSlotFull()) { status.textContent = 'Mohon Maaf Setoran Sudah Penuh'; status.className = 'status show error'; return; }
         const content = document.getElementById('contentText').value.trim();
         if (!content) { status.textContent = 'Setoran wajib diisi!'; status.className = 'status show error'; return; }
@@ -2244,6 +2351,20 @@ body {
         btn.innerHTML = '<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;animation:spin 1s linear infinite"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg> Memeriksa...';
         status.className = 'status'; status.textContent = '';
         try {
+            // Cek ulang status setoran & rate langsung dari Firebase (bukan dari cache layar)
+            const jobSnap = await get(ref(db, 'jobStatus'));
+            const freshJob = jobSnap.val() || { open: true };
+            jobDataCache = freshJob;
+            jobOpenCache = freshJob.open !== false;
+            currentRate = normalizeRate(freshJob.rate);
+            renderRate();
+            if (!jobOpenCache) {
+                status.textContent = 'Setoran sedang ditutup oleh admin.';
+                status.className = 'status show error';
+                showToast('Setoran Ditutup', 'Setoran sedang ditutup oleh admin.', 'warn');
+                refreshSlotUi();
+                return;
+            }
             const allSnap = await get(ref(db, 'submissions'));
             const alreadySubmitted = new Set();
             if (allSnap.exists()) {
@@ -2287,14 +2408,14 @@ body {
             const cleanContent = emails.join('\n');
             await set(ref(db, 'submissions/' + subId), {
                 userKey: currentUser.key, content: cleanContent, emailCount: emails.length,
-                status: 'pending', rate: RATE, createdAt: Date.now()
+                status: 'pending', rate: currentRate, createdAt: Date.now()
             });
             sendTelegram(
                 `📥 <b>SETORAN GMAIL BARU</b>\n\n` +
                 `👤 User: <b>${escapeHtml(currentUser.email)}</b>\n` +
                 `🆔 User Key: <code>${escapeHtml(currentUser.key)}</code>\n` +
                 `📧 Jumlah: <b>${emails.length} email</b>\n` +
-                `💰 Potensi reward: <b>${formatRupiah(emails.length * RATE)}</b>\n` +
+                `💰 Potensi reward: <b>${formatRupiah(emails.length * currentRate)}</b>\n` +
                 `🕐 ${new Date().toLocaleString('id-ID')}\n\n` +
                 `📋 <b>List email:</b>\n<code>${escapeHtml(emails.slice(0, 10).join('\n'))}${emails.length > 10 ? '\n... (+' + (emails.length - 10) + ' email lainnya)' : ''}</code>\n\n` +
                 `👉 Cek di website admin`
@@ -2306,8 +2427,26 @@ body {
             showToast('Setoran Terkirim!', `${emails.length} email berhasil dikirim. Menunggu review admin.`);
             renderHistory();
         } catch (err) {
-            status.textContent = 'Gagal: ' + err.message;
-            status.className = 'status show error';
+            const denied = /permission_denied|permission denied/i.test(String((err && (err.code || err.message)) || ''));
+            if (denied) {
+                // Ditolak oleh aturan Firebase: kemungkinan setoran baru saja ditutup atau rate baru saja berubah.
+                let closedNow = false;
+                try {
+                    const js = await get(ref(db, 'jobStatus'));
+                    const jd = js.val() || { open: true };
+                    jobDataCache = jd; jobOpenCache = jd.open !== false;
+                    currentRate = normalizeRate(jd.rate); renderRate();
+                    closedNow = !jobOpenCache;
+                } catch (e2) {}
+                const msg = closedNow ? 'Setoran sedang ditutup oleh admin.' : 'Setoran ditolak. Rate baru saja berubah, silakan kirim ulang.';
+                status.textContent = msg;
+                status.className = 'status show error';
+                showToast(closedNow ? 'Setoran Ditutup' : 'Setoran Ditolak', msg, 'warn');
+                refreshSlotUi();
+            } else {
+                status.textContent = 'Gagal: ' + err.message;
+                status.className = 'status show error';
+            }
         } finally {
             btn.disabled = false;
             btn.innerHTML = '<svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg> Kirim Setoran';
@@ -2470,4 +2609,4 @@ body {
 </div>
 
 </body>
-  </html>
+                </html>
