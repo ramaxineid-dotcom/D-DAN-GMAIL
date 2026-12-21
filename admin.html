@@ -1,11 +1,13 @@
 <!DOCTYPE html>
+
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>KIRIM GMAIL — Admin</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
 :root {
@@ -20,17 +22,28 @@
     --process:#4285F4; --process-bg:rgba(232,240,254,.8); --process-border:rgba(138,180,248,.9);
     --radius:24px;
     --glass-edge:rgba(255,255,255,.78); --glass-shadow:0 18px 48px rgba(31,45,61,.10);
+    --bg-grad-1: rgba(66,133,244,.35);
+    --bg-grad-2: rgba(234,67,53,.30);
+    --bg-grad-3: rgba(251,188,5,.32);
+    --bg-grad-4: rgba(52,168,83,.30);
+    --bg-linear: linear-gradient(160deg, #ffffff 0%, #f8f9fa 40%, #f1f3f4 75%, #ffffff 100%);
+    --card-bg: linear-gradient(135deg, rgba(255,255,255,.65) 0%, rgba(255,255,255,.28) 40%, rgba(255,255,255,.15) 55%, rgba(255,255,255,.55) 100%);
+    --card-border: rgba(255,255,255,.85);
+    --theme-transition: background-color .35s ease, color .35s ease, border-color .35s ease, box-shadow .35s ease, background .35s ease;
 }
+
+html { color-scheme: light; }
+html
 html, body { height:100%; }
 body { font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--text);
     background:
-        radial-gradient(ellipse 60% 50% at 8% 0%, rgba(66,133,244,.35) 0%, transparent 60%),
-        radial-gradient(ellipse 55% 50% at 95% 15%, rgba(234,67,53,.30) 0%, transparent 65%),
-        radial-gradient(ellipse 65% 55% at 85% 90%, rgba(251,188,5,.32) 0%, transparent 65%),
-        radial-gradient(ellipse 60% 55% at 10% 85%, rgba(52,168,83,.30) 0%, transparent 65%),
-        linear-gradient(160deg, #ffffff 0%, #f8f9fa 40%, #f1f3f4 75%, #ffffff 100%);
+        radial-gradient(ellipse 60% 50% at 8% 0%, var(--bg-grad-1) 0%, transparent 60%),
+        radial-gradient(ellipse 55% 50% at 95% 15%, var(--bg-grad-2) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 55% at 85% 90%, var(--bg-grad-3) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 55% at 10% 85%, var(--bg-grad-4) 0%, transparent 65%),
+        var(--bg-linear);
     background-color:#f4f7fc; background-attachment:fixed; min-height:100vh; display:flex; justify-content:center; align-items:flex-start;
-    -webkit-font-smoothing:antialiased; overflow-x:hidden; position:relative; }
+    -webkit-font-smoothing:antialiased; overflow-x:hidden; position:relative; transition: var(--theme-transition); }
 @keyframes spin { to { transform:rotate(360deg); } }
 @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
 @keyframes sheen { 0% { transform:translateX(-120%) skewX(-20deg); } 60%,100% { transform:translateX(240%) skewX(-20deg); } }
@@ -49,6 +62,7 @@ body { font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--text)
     pointer-events:none; opacity:.55; animation:sheen 7s ease-in-out infinite; border-radius:inherit; }
 
 .container { width:100%; max-width:600px; min-height:100vh; position:relative; z-index:1; padding:32px 20px 120px; isolation:isolate; }
+#adminPage { padding-top:0; }
 .brand { display:flex; align-items:center; gap:12px; }
 .brand-logo { width:46px; height:46px; border-radius:15px; object-fit:contain; flex-shrink:0;
     border:2px solid rgba(255,255,255,.95);
@@ -87,7 +101,7 @@ body { font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--text)
     position:relative; overflow:hidden; }
 .btn-login:hover { transform:translateY(-2px); box-shadow:0 14px 32px rgba(66,133,244,.42), 0 1px 0 rgba(255,255,255,.5) inset; }
 
-.admin-header { position:sticky; top:0; z-index:50;
+.admin-header { position:sticky; top:0; z-index:100;
     display:flex; justify-content:space-between; align-items:center; gap:12px;
     margin:0 -20px 24px -20px; padding:18px 20px;
     background:linear-gradient(180deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,.68) 100%);
@@ -618,407 +632,453 @@ button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px so
 @media (prefers-reduced-motion:reduce) {
     *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; }
 }
+
+
+
 </style>
-</head>
+<style>
+.ui-icon{width:1.12em;height:1.12em;display:inline-block;vertical-align:-.18em;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ui-icon.spin-icon{animation:spin .9s linear infinite}
+button .ui-icon{pointer-events:none}
+</style></head>
 <body>
 <div class="container" id="loginPage">
-    <div class="login-box liquid">
-        <div class="brand" style="justify-content:center;margin-bottom:16px;">
-            <img class="brand-logo" src="https://cdn.imagetourls.com/uploads/tyImg/nZ5N2Cz5.png" alt="Logo" onerror="this.style.display='none'">
-        </div>
-        <h1>KIRIM GMAIL</h1>
-        <p>Masukkan password admin untuk melanjutkan</p>
-        <div class="input-group">
-            <label>Password</label>
-            <input type="password" id="adminPassword" class="glass-input" placeholder="" />
-        </div>
-        <div class="login-btn-wrap">
-            <button class="btn-login" onclick="doAdminLogin()">
-                <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+<div class="login-box liquid">
+<div class="brand" style="justify-content:center;margin-bottom:16px;">
+<img alt="Logo" class="brand-logo" onerror="this.style.display='none'" src="https://files.catbox.moe/mh3flj.jpg"/>
+</div>
+<h1>KIRIM GMAIL</h1>
+<p>Masukkan password admin untuk melanjutkan</p>
+<div class="input-group">
+<label>Password</label>
+<input class="glass-input" id="adminPassword" placeholder="" type="password"/>
+</div>
+<div class="login-btn-wrap">
+<button class="btn-login" onclick="doAdminLogin()">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><path d="m10 17 5-5-5-5"></path><path d="M15 12H3"></path></svg>
                 Masuk
             </button>
-        </div>
-    </div>
 </div>
-
+</div>
+</div>
 <div class="container hidden" id="adminPage">
-    <div class="admin-header">
-        <div class="brand" style="margin:0;">
-            <img class="brand-logo" style="width:40px;height:40px;" src="https://cdn.imagetourls.com/uploads/tyImg/nZ5N2Cz5.png" alt="Logo" onerror="this.style.display='none'">
-            <div>
-                <h1>KIRIM GMAIL</h1>
-                <div class="admin-sub" id="adminSubTitle">Control Setoran Gmail</div>
-            </div>
-        </div>
-        <div style="display:flex;gap:6px;flex-shrink:0;">
-            <button class="sidebar-toggle" onclick="openSidebar()" title="Daftar Member">
-                <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+<div class="admin-header">
+<div class="brand" style="margin:0;">
+<img alt="Logo" class="brand-logo" onerror="this.style.display='none'" src="https://files.catbox.moe/mh3flj.jpg" style="width:40px;height:40px;"/>
+<div>
+<h1>KIRIM GMAIL</h1>
+<div class="admin-sub" id="adminSubTitle">Control Setoran Gmail</div>
+</div>
+</div>
+<div style="display:flex;gap:6px;flex-shrink:0;">
+<button class="sidebar-toggle" onclick="openSidebar()" title="Daftar Member">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="4"></circle><path d="M5 21a7 7 0 0 1 14 0"></path></svg>
                 Member
             </button>
-            <button class="logout-btn" onclick="doAdminLogout()">
-                <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+<button class="logout-btn" onclick="doAdminLogout()">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><path d="m10 17 5-5-5-5"></path><path d="M15 12H3"></path></svg>
                 Logout
             </button>
-        </div>
-    </div>
-
-    <!-- TAB: HOME -->
-    <div class="tab-content" id="tab-home">
-        <div class="section-title">
-            <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-            <span>Kontrol Job</span>
-        </div>
-        <div class="job-panel liquid">
-            <div class="job-status-row">
-                <div class="job-status-label"><span class="job-dot" id="jobDot"></span>Status Job</div>
-                <span class="job-status-text" id="jobStatusText">Memuat...</span>
-            </div>
-            <div class="job-reason-box">
-                <label>Alasan Tutup (opsional, tampil di website user)</label>
-                <input type="text" id="jobReasonInput" placeholder="Contoh: Kuota penuh / Maintenance" />
-            </div>
-            <div class="job-target-box">
-                <label>Target Jumlah Email (setoran otomatis tutup jika penuh)</label>
-                <div class="job-target-info" id="jobTargetInfo">Belum ada target (setoran tanpa batas).</div>
-                <input type="number" id="jobTargetInput" min="1" step="1" inputmode="numeric" placeholder="Contoh: 500" />
-                <div class="job-target-actions">
-                    <button class="t-save" onclick="saveJobTarget()">Simpan Target</button>
-                    <button class="t-reset" onclick="resetJobTargetCount()">Reset Hitungan</button>
-                    <button class="t-clear" onclick="clearJobTarget()">Hapus Target</button>
-                </div>
-            </div>
-            <button class="job-toggle-btn" id="jobToggleBtn" onclick="toggleJob()" disabled>
-                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg> Memuat...
+</div>
+</div>
+<!-- TAB: HOME -->
+<div class="tab-content" id="tab-home">
+<div class="section-title">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+<span>Kontrol Job</span>
+</div>
+<div class="job-panel liquid">
+<div class="job-status-row">
+<div class="job-status-label"><span class="job-dot" id="jobDot"></span>Status Job</div>
+<span class="job-status-text" id="jobStatusText">Memuat...</span>
+</div>
+<div class="job-reason-box">
+<label>Alasan Tutup (opsional, tampil di website user)</label>
+<input id="jobReasonInput" placeholder="Contoh: Kuota penuh / Maintenance" type="text"/>
+</div>
+<div class="job-target-box">
+<label>Target Jumlah Email (setoran otomatis tutup jika penuh)</label>
+<div class="job-target-info" id="jobTargetInfo">Belum ada target (setoran tanpa batas).</div>
+<input id="jobTargetInput" inputmode="numeric" min="1" placeholder="Contoh: 500" step="1" type="number"/>
+<div class="job-target-actions">
+<button class="t-save" onclick="saveJobTarget()">Simpan Target</button>
+<button class="t-reset" onclick="resetJobTargetCount()">Reset Hitungan</button>
+<button class="t-clear" onclick="clearJobTarget()">Hapus Target</button>
+</div>
+</div>
+<button class="job-toggle-btn" disabled="" id="jobToggleBtn" onclick="toggleJob()">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"></path><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z"></path></svg> Memuat...
             </button>
-        </div>
-
-
-        <div class="section-title">
-            <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
-            <span>Rate Setoran</span>
-        </div>
-        <div class="card liquid" style="padding:16px;">
-            <div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;position:relative;z-index:2;line-height:1.6;">Rate aktif: <b id="rateCurrentText" style="color:var(--g-blue-dark);">Memuat...</b> per email. Perubahan langsung tersinkron ke dashboard pengguna lewat Firebase. Setoran yang sudah masuk tetap memakai rate saat dikirim.</div>
-            <label style="display:block;font-size:11px;font-weight:700;margin-bottom:6px;position:relative;z-index:2;">Rate per Gmail (Rp)</label>
-            <input id="rateInput" class="glass-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Contoh: 5000" autocomplete="off" style="width:100%;margin-bottom:10px;position:relative;z-index:2;">
-            <button class="job-toggle-btn open-action" id="rateSaveBtn" onclick="saveRate()">Simpan Rate</button>
-        </div>
-
-        <div class="section-title">
-            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-            <span>Password Rules</span>
-        </div>
-        <div class="card liquid" style="padding:16px;">
-            <div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;position:relative;z-index:2;">Atur password Gmail yang ditampilkan kepada pengguna dan dapat disalin dari halaman utama. Perubahan langsung tersinkron melalui Firebase.</div>
-            <label style="display:block;font-size:11px;font-weight:700;margin-bottom:6px;position:relative;z-index:2;">Password Gmail</label>
-            <input id="gmailPasswordInput" class="glass-input" type="text" value="KEMZ#805" autocomplete="off" style="width:100%;margin-bottom:10px;position:relative;z-index:2;">
-            <label style="display:block;font-size:11px;font-weight:700;margin-bottom:6px;position:relative;z-index:2;">Minimal karakter password akun</label>
-            <input id="passwordMinLength" class="glass-input" type="number" min="1" max="64" value="6" style="width:100%;margin-bottom:10px;position:relative;z-index:2;">
-            <button class="job-toggle-btn open-action" onclick="savePasswordRules()">Simpan Password Rules</button>
-        </div>
-
-        <div class="section-title">
-            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <span>Leaderboard Mingguan</span>
-        </div>
-        <div class="card liquid" style="padding:16px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;position:relative;z-index:2;flex-wrap:wrap;gap:8px;">
-                <div style="font-size:12px;color:var(--text-secondary);font-weight:600;">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;vertical-align:-2px;margin-right:4px;stroke:var(--g-blue-dark);stroke-width:2;fill:none"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg> Periode: <strong id="lbPeriod" style="color:var(--g-blue-dark);">-</strong>
-                </div>
-                <button onclick="resetLeaderboardManual()" style="padding:7px 12px;border-radius:9px;border:1px solid var(--danger-border);background:var(--danger-bg);color:var(--danger);font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;">
-                    <svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor;stroke-width:2.5;fill:none"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>
+</div>
+<div class="section-title">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h4"/><path d="M16 14h1"/></svg>
+<span>Rate Setoran</span>
+</div>
+<div class="card liquid" style="padding:16px;">
+<div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;position:relative;z-index:2;line-height:1.6;">Rate aktif: <b id="rateCurrentText" style="color:var(--g-blue-dark);">Memuat...</b> per email. Perubahan langsung tersinkron ke dashboard pengguna lewat Firebase. Setoran yang sudah masuk tetap memakai rate saat dikirim.</div>
+<label style="display:block;font-size:11px;font-weight:700;margin-bottom:6px;position:relative;z-index:2;">Rate per Gmail (Rp)</label>
+<input autocomplete="off" class="glass-input" id="rateInput" inputmode="numeric" min="1" placeholder="Contoh: 5000" step="1" style="width:100%;margin-bottom:10px;position:relative;z-index:2;" type="number"/>
+<button class="job-toggle-btn open-action" id="rateSaveBtn" onclick="saveRate()">Simpan Rate</button>
+</div>
+<div class="section-title"><svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Jadwal Tutup Setoran</span></div>
+<div class="card liquid" style="padding:16px;margin-bottom:18px;">
+<label style="display:block;font-size:12px;font-weight:700;margin-bottom:8px;position:relative;z-index:2;">Jam tutup otomatis (WIB)</label>
+<div style="display:flex;gap:9px;align-items:center;position:relative;z-index:2;">
+<input class="glass-input" id="autoCloseTime" style="flex:1;min-width:0;" type="time">
+<button class="job-toggle-btn open-action" onclick="saveAutoCloseTime()" style="width:auto;padding:10px 14px;">Simpan</button>
+</input></div>
+<small style="display:block;color:var(--text-secondary);margin-top:8px;position:relative;z-index:2;">Setoran akan otomatis ditutup setiap hari pada jam yang ditentukan. Kosongkan untuk menonaktifkan.</small>
+<div id="autoCloseStatus" style="font-size:11px;margin-top:8px;position:relative;z-index:2;color:var(--g-blue-dark);"></div>
+</div>
+<div class="section-title">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"></path><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z"></path></svg>
+<span>Password Rules</span>
+</div>
+<div class="card liquid" style="padding:16px;">
+<div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;position:relative;z-index:2;">Atur password Gmail yang ditampilkan kepada pengguna dan dapat disalin dari halaman utama. Perubahan langsung tersinkron melalui Firebase.</div>
+<label style="display:block;font-size:11px;font-weight:700;margin-bottom:6px;position:relative;z-index:2;">Password Gmail</label>
+<input autocomplete="off" class="glass-input" id="gmailPasswordInput" style="width:100%;margin-bottom:10px;position:relative;z-index:2;" type="text" value="KEMZ#805"/>
+<label style="display:block;font-size:11px;font-weight:700;margin-bottom:6px;position:relative;z-index:2;">Minimal karakter password akun</label>
+<input class="glass-input" id="passwordMinLength" max="64" min="1" style="width:100%;margin-bottom:10px;position:relative;z-index:2;" type="number" value="6"/>
+<button class="job-toggle-btn open-action" onclick="savePasswordRules()">Simpan Password Rules</button>
+</div>
+<div class="section-title">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4"/></svg>
+<span>Leaderboard Mingguan</span>
+</div>
+<div class="card liquid" style="padding:16px;">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;position:relative;z-index:2;flex-wrap:wrap;gap:8px;">
+<div style="font-size:12px;color:var(--text-secondary);font-weight:600;">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" style="width:14px;height:14px;vertical-align:-2px;margin-right:4px;stroke:var(--g-blue-dark);stroke-width:2;fill:none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="M12 11v5m0-9h.01"></path></svg> Periode: <strong id="lbPeriod" style="color:var(--g-blue-dark);">-</strong>
+</div>
+<button onclick="resetLeaderboardManual()" style="padding:7px 12px;border-radius:9px;border:1px solid var(--danger-border);background:var(--danger-bg);color:var(--danger);font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" style="width:12px;height:12px;stroke:currentColor;stroke-width:2.5;fill:none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="M12 11v5m0-9h.01"></path></svg>
                     Reset
                 </button>
-            </div>
-            <div id="leaderboardList">
-                <div class="empty">Memuat leaderboard...</div>
-            </div>
-        </div>
-
-        <div class="section-title">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
-            <span>Blacklist User</span>
-        </div>
-        <div class="card liquid" style="padding:16px;">
-            <div style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;position:relative;z-index:2;line-height:1.6;">
+</div>
+<div id="leaderboardList">
+<div class="empty">Memuat leaderboard...</div>
+</div>
+</div>
+<div class="section-title">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"></path><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z"></path></svg>
+<span>Blacklist User</span>
+</div>
+<div class="card liquid" style="padding:16px;">
+<div style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;position:relative;z-index:2;line-height:1.6;">
                 User yang di-blacklist <strong style="color:var(--danger);">tidak bisa setor gmail</strong>, tapi <strong style="color:var(--g-green-dark);">tetap bisa withdraw</strong> jika punya saldo.
             </div>
-            <div id="blacklistList">
-                <div class="empty">Memuat...</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- TAB: SETOR (dipisah pending vs proses) -->
-    <div class="tab-content hidden" id="tab-setor">
-        <div class="section-title">
-            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
-            <span>Setoran Masuk</span>
-        </div>
-        <div class="subtab-row">
-            <button class="subtab-btn active" data-subtab="new" onclick="switchSubtab('new')">
-                <svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor;stroke-width:2.5;fill:none"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+<div id="blacklistList">
+<div class="empty">Memuat...</div>
+</div>
+</div>
+</div>
+<!-- TAB: SETOR (dipisah pending vs proses) -->
+<div class="tab-content hidden" id="tab-setor">
+<div class="section-title">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 4.5 21 2l-2.5 17-5.2-5.2L10 21l-2-9-4-7.5Z"/><path d="m8 12 7-6"/></svg>
+<span>Setoran Masuk</span>
+</div>
+<div class="card liquid" style="padding:14px;margin-bottom:12px;">
+<label style="display:block;font-size:12px;font-weight:700;margin-bottom:7px;position:relative;z-index:2;">Cari setoran / identitas pengirim</label>
+<div style="display:flex;gap:8px;position:relative;z-index:2;"><input class="glass-input" id="submissionSearch" placeholder="Masukkan email Gmail, email akun, atau username..." style="flex:1;min-width:0;"><button class="job-toggle-btn open-action" onclick="searchSubmissions()" style="width:auto;padding:9px 13px;"><svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg> Cari</button></input></div>
+<div id="submissionSearchResult" style="font-size:12px;margin-top:9px;position:relative;z-index:2;color:var(--text-secondary);"></div>
+</div>
+<div class="subtab-row">
+<button class="subtab-btn active" data-subtab="new" onclick="switchSubtab('new')">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" style="width:13px;height:13px;stroke:currentColor;stroke-width:2.5;fill:none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3 7 9 6 9-6"></path></svg>
                 Setoran Baru <span class="subtab-count" id="countPending">0</span>
-            </button>
-            <button class="subtab-btn" data-subtab="proses" onclick="switchSubtab('proses')">
-                <svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor;stroke-width:2.5;fill:none"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+</button>
+<button class="subtab-btn" data-subtab="proses" onclick="switchSubtab('proses')">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" style="width:13px;height:13px;stroke:currentColor;stroke-width:2.5;fill:none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
                 Sedang Diproses <span class="subtab-count" id="countProses">0</span>
-            </button>
-        </div>
-        <div id="listSubmissionsPending"></div>
-        <div id="listSubmissionsProses" class="hidden"></div>
-    </div>
-
-    <!-- TAB: REKAP -->
-    <div class="tab-content hidden" id="tab-rekap">
-        <div class="section-title">
-            <svg viewBox="0 0 24 24"><path d="M9 11H3a2 2 0 00-2 2v7a2 2 0 002 2h6M21 3H9a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2z"/><polyline points="9 11 13 15 21 3"/></svg>
-            <span>Rekap Laporan</span>
-        </div>
-        <div class="rekap-card liquid">
-            <div class="rekap-hint">
+</button>
+</div>
+<div id="listSubmissionsPending"></div>
+<div class="hidden" id="listSubmissionsProses"></div>
+</div>
+<!-- TAB: REKAP -->
+<div class="tab-content hidden" id="tab-rekap">
+<div class="section-title">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"></path><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z"></path></svg>
+<span>Rekap Laporan</span>
+</div>
+<div class="rekap-card liquid">
+<div class="rekap-hint">
                 Paste email <strong>LULUS</strong> di tab <strong>Approve</strong>, email <strong>GAGAL</strong> di tab <strong>Reject</strong>.
                 Email yang <strong>tidak ada di kedua list</strong> akan <strong>tetap berada di submission aslinya</strong> (tidak di-split).
                 Submission yang sudah ada emailnya match akan di-approve/reject sesuai list, dan email sisanya tetap pending/proses.
             </div>
-
-            <div class="rekap-tabs">
-                <button class="rekap-tab active" data-rtab="good" onclick="switchRekapTab('good')">
+<div class="rekap-tabs">
+<button class="rekap-tab active" data-rtab="good" onclick="switchRekapTab('good')">
                     Approve <span class="rekap-count" id="rekapGoodCount">0</span>
-                </button>
-                <button class="rekap-tab" data-rtab="bad" onclick="switchRekapTab('bad')">
+</button>
+<button class="rekap-tab" data-rtab="bad" onclick="switchRekapTab('bad')">
                     Reject <span class="rekap-count" id="rekapBadCount">0</span>
-                </button>
-            </div>
+</button>
+</div>
+<div class="rekap-panel good" id="rekapPanelGood">
+<textarea id="rekapGood" oninput="onRekapInput()" placeholder="Paste email LULUS di sini...
 
-            <div class="rekap-panel good" id="rekapPanelGood">
-                <textarea id="rekapGood" placeholder="Paste email LULUS di sini...&#10;&#10;Format: 1 per baris, atau pisahkan dengan koma/spasi.&#10;Contoh:&#10;user1@gmail.com&#10;user2@gmail.com, user3@gmail.com" oninput="onRekapInput()"></textarea>
-            </div>
-            <div class="rekap-panel bad hidden" id="rekapPanelBad">
-                <textarea id="rekapBad" placeholder="Paste email GAGAL di sini...&#10;&#10;Email di sini akan DITOLAK.&#10;Kalau ada email yang muncul di dua list (baik & jelek), email otomatis dianggap JELEK (ditolak)." oninput="onRekapInput()"></textarea>
-            </div>
+Format: 1 per baris, atau pisahkan dengan koma/spasi.
+Contoh:
+user1@gmail.com
+user2@gmail.com, user3@gmail.com"></textarea>
+</div>
+<div class="rekap-panel bad hidden" id="rekapPanelBad">
+<textarea id="rekapBad" oninput="onRekapInput()" placeholder="Paste email GAGAL di sini...
 
-            <div class="rekap-reason-row">
-                <label for="rekapReason">Pilih Alasan Reject</label>
-                <select id="rekapReason" class="glass-input" onchange="fillRekapReason()" style="width:100%;padding:11px 14px;border-radius:10px;font-size:13px;color:var(--text);background:var(--surface, #fff);border:1px solid var(--border, rgba(95,99,104,.3));">
-                    <option value="">-- Tap untuk pilih alasan --</option>
-                    <option value="VERIF CAPTCHA">VERIF CAPTCHA</option>
-                    <option value="VERIF DISABLED">VERIF DISABLED</option>
-                    <option value="UNREGRISTRASI">UNREGRISTRASI</option>
-                    <option value="PASSWORD DIGANTI">PASSWORD DIGANTI</option>
-                    <option value="custom">Tulis alasan sendiri</option>
-                </select>
-                <input id="rekapReasonCustom" class="glass-input" type="text" placeholder="Atau ketik alasan reject lainnya..." style="width:100%;margin-top:9px;padding:11px 14px;border-radius:10px;font-size:13px;color:var(--text);background:var(--surface, #fff);border:1px solid var(--border, rgba(95,99,104,.3));" oninput="onRekapReasonCustom()">
-                <small style="display:block;margin-top:6px;color:var(--muted);font-size:11px;">Pilih alasan dari daftar atau ketik alasan sendiri. Teks manual akan digunakan jika diisi.</small>
-            </div>
-
-            <button class="rekap-process-btn" id="rekapProcessBtn" onclick="processRekap()">
-                <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                <span id="rekapProcessBtnText">Proses Rekap</span>
-            </button>
-
-            <div class="rekap-summary" id="rekapSummary"></div>
-        </div>
-    </div>
-
-    <!-- TAB: LAINNYA -->
-    <div class="tab-content hidden" id="tab-lainnya">
-        <div class="section-title">
-            <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-            <span>Withdraw Pending</span>
-        </div>
-        <div id="listWithdrawals"></div>
-
-        <div class="section-title">
-            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
-            <span>Kelola CS Admin</span>
-        </div>
-        <div class="cs-settings-card liquid">
-            <div class="cs-admin-row" id="csAdminRow1">
-                <div class="cs-admin-header">
-                    <div class="cs-admin-avatar-preview a1" id="csPfpPreview1" onclick="document.getElementById('csPfpInput1').click()">
-                        <span id="csPfpInitial1">1</span>
-                        <div class="overlay">
-                            <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                            <span>Ganti</span>
-                        </div>
-                    </div>
-                    <div class="cs-admin-header-info">
-                        <div class="cs-admin-header-title">ADMIN 1</div>
-                        <div class="cs-admin-header-sub" id="csPfpStatus1">Belum ada foto</div>
-                    </div>
-                    <button class="cs-upload-btn" onclick="document.getElementById('csPfpInput1').click()">
-                        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+Email di sini akan DITOLAK.
+Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis dianggap JELEK (ditolak)."></textarea>
+</div>
+<div class="rekap-reason-row">
+<label for="rekapReason">Pilih Alasan Reject</label>
+<select class="glass-input" id="rekapReason" onchange="fillRekapReason()" style="width:100%;padding:11px 14px;border-radius:10px;font-size:13px;color:var(--text);background:var(--surface, #fff);border:1px solid var(--border, rgba(95,99,104,.3));">
+<option value="">-- Tap untuk pilih alasan --</option>
+<option value="VERIF CAPTCHA">VERIF CAPTCHA</option>
+<option value="VERIF DISABLED">VERIF DISABLED</option>
+<option value="UNREGRISTRASI">UNREGRISTRASI</option>
+<option value="PASSWORD DIGANTI">PASSWORD DIGANTI</option>
+<option value="custom">Tulis alasan sendiri</option>
+</select>
+<input class="glass-input" id="rekapReasonCustom" oninput="onRekapReasonCustom()" placeholder="Atau ketik alasan reject lainnya..." style="width:100%;margin-top:9px;padding:11px 14px;border-radius:10px;font-size:13px;color:var(--text);background:var(--surface, #fff);border:1px solid var(--border, rgba(95,99,104,.3));" type="text"/>
+<small style="display:block;margin-top:6px;color:var(--muted);font-size:11px;">Pilih alasan dari daftar atau ketik alasan sendiri. Teks manual akan digunakan jika diisi.</small>
+</div>
+<button class="rekap-process-btn" id="rekapProcessBtn" onclick="processRekap()">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="M12 11v5m0-9h.01"></path></svg>
+<span id="rekapProcessBtnText">Proses Rekap</span>
+</button>
+<div class="rekap-summary" id="rekapSummary"></div>
+</div>
+</div>
+<!-- TAB: LAINNYA -->
+<div class="tab-content hidden" id="tab-lainnya">
+<div class="section-title">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="5" width="19" height="14" rx="2.2"/><path d="M2.5 9h19M16 14h2.5"/><path d="M6 5V3.5h12V5"/></svg>
+<span>Withdraw Pending</span>
+</div>
+<div id="listWithdrawals"></div>
+<div class="section-title">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"></path><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z"></path></svg>
+<span>Kelola CS Admin</span>
+</div>
+<div class="cs-settings-card liquid">
+<div class="cs-admin-row" id="csAdminRow1">
+<div class="cs-admin-header">
+<div class="cs-admin-avatar-preview a1" id="csPfpPreview1" onclick="document.getElementById('csPfpInput1').click()">
+<span id="csPfpInitial1">1</span>
+<div class="overlay">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect height="18" rx="2" width="18" x="3" y="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg>
+<span>Ganti</span>
+</div>
+</div>
+<div class="cs-admin-header-info">
+<div class="cs-admin-header-title">ADMIN 1</div>
+<div class="cs-admin-header-sub" id="csPfpStatus1">Belum ada foto</div>
+</div>
+<button class="cs-upload-btn" onclick="document.getElementById('csPfpInput1').click()">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect height="18" rx="2" width="18" x="3" y="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg>
                         Galeri
                     </button>
-                    <button class="cs-remove-btn" id="csRemoveBtn1" onclick="removePfp(1)" style="display:none;">
-                        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                    </button>
-                    <input type="file" id="csPfpInput1" accept="image/*" style="display:none;" onchange="uploadPfp(event, 1)" />
-                </div>
-                <div class="cs-admin-field">
-                    <label>Username Telegram</label>
-                    <input type="text" id="csUsername1" placeholder="ilhambuzz" />
-                </div>
-            </div>
-
-            <div class="cs-admin-row" id="csAdminRow2">
-                <div class="cs-admin-header">
-                    <div class="cs-admin-avatar-preview a2" id="csPfpPreview2" onclick="document.getElementById('csPfpInput2').click()">
-                        <span id="csPfpInitial2">2</span>
-                        <div class="overlay">
-                            <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                            <span>Ganti</span>
-                        </div>
-                    </div>
-                    <div class="cs-admin-header-info">
-                        <div class="cs-admin-header-title">ADMIN 2</div>
-                        <div class="cs-admin-header-sub" id="csPfpStatus2">Belum ada foto</div>
-                    </div>
-                    <button class="cs-upload-btn" onclick="document.getElementById('csPfpInput2').click()">
-                        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+<button class="cs-remove-btn" id="csRemoveBtn1" onclick="removePfp(1)" style="display:none;">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m18 6-12 12M6 6l12 12"></path></svg>
+</button>
+<input accept="image/*" id="csPfpInput1" onchange="uploadPfp(event, 1)" style="display:none;" type="file">
+</input></div>
+<div class="cs-admin-field">
+<label>Username Telegram</label>
+<input id="csUsername1" placeholder="ilhambuzz" type="text">
+</input></div>
+</div>
+<div class="cs-admin-row" id="csAdminRow2">
+<div class="cs-admin-header">
+<div class="cs-admin-avatar-preview a2" id="csPfpPreview2" onclick="document.getElementById('csPfpInput2').click()">
+<span id="csPfpInitial2">2</span>
+<div class="overlay">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect height="18" rx="2" width="18" x="3" y="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg>
+<span>Ganti</span>
+</div>
+</div>
+<div class="cs-admin-header-info">
+<div class="cs-admin-header-title">ADMIN 2</div>
+<div class="cs-admin-header-sub" id="csPfpStatus2">Belum ada foto</div>
+</div>
+<button class="cs-upload-btn" onclick="document.getElementById('csPfpInput2').click()">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect height="18" rx="2" width="18" x="3" y="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg>
                         Galeri
                     </button>
-                    <button class="cs-remove-btn" id="csRemoveBtn2" onclick="removePfp(2)" style="display:none;">
-                        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                    </button>
-                    <input type="file" id="csPfpInput2" accept="image/*" style="display:none;" onchange="uploadPfp(event, 2)" />
-                </div>
-                <div class="cs-admin-field">
-                    <label>Username Telegram</label>
-                    <input type="text" id="csUsername2" placeholder="ransdev" />
-                </div>
-            </div>
-
-            <button class="cs-save-all-btn" id="csSaveBtn" onclick="saveCsSettings()">
-                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+<button class="cs-remove-btn" id="csRemoveBtn2" onclick="removePfp(2)" style="display:none;">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m18 6-12 12M6 6l12 12"></path></svg>
+</button>
+<input accept="image/*" id="csPfpInput2" onchange="uploadPfp(event, 2)" style="display:none;" type="file"/>
+</div>
+<div class="cs-admin-field">
+<label>Username Telegram</label>
+<input id="csUsername2" placeholder="ransdev" type="text"/>
+</div>
+</div>
+<button class="cs-save-all-btn" id="csSaveBtn" onclick="saveCsSettings()">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="M12 11v5m0-9h.01"></path></svg>
                 Simpan Semua Perubahan
             </button>
-        </div>
-    </div>
-
-    <!-- BOTTOM NAV (Member dihapus, tinggal 4) -->
-    <nav class="bottom-nav">
-        <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
-            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+</div>
+</div>
+<!-- BOTTOM NAV (Member dihapus, tinggal 4) -->
+<nav class="bottom-nav">
+<button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1Z"></path></svg>
             Home
         </button>
-        <button class="nav-btn" data-tab="setor" onclick="switchTab('setor')">
-            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+<button class="nav-btn" data-tab="setor" onclick="switchTab('setor')">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg>
             Setor
         </button>
-        <button class="nav-btn" data-tab="rekap" onclick="switchTab('rekap')">
-            <svg viewBox="0 0 24 24"><path d="M9 11H3a2 2 0 00-2 2v7a2 2 0 002 2h6M21 3H9a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2z"/><polyline points="9 11 13 15 21 3"/></svg>
+<button class="nav-btn" data-tab="rekap" onclick="switchTab('rekap')">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-5 5"></path></svg>
             Rekap
         </button>
-        <button class="nav-btn" data-tab="lainnya" onclick="switchTab('lainnya')">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+<button class="nav-btn" data-tab="lainnya" onclick="switchTab('lainnya')">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"></path><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z"></path></svg>
             Lainnya
         </button>
-    </nav>
+</nav>
 </div>
-
 <!-- SIDEBAR: Daftar Member (dengan info email disetor & diproses) -->
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 <aside class="sidebar-panel" id="sidebarPanel">
-    <div class="sidebar-header">
-        <div>
-            <div class="sidebar-title">Daftar Member</div>
-            <div class="sidebar-sub" id="sidebarUserCount">Memuat...</div>
+<div class="sidebar-header">
+<div>
+<div class="sidebar-title">Daftar Member</div>
+<div class="sidebar-sub" id="sidebarUserCount">Memuat...</div>
+</div>
+<button aria-label="Tutup" class="sidebar-close" onclick="closeSidebar()">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m18 6-12 12M6 6l12 12"></path></svg>
+</button>
+</div>
+<div class="sidebar-search">
+<input id="sidebarSearchInput" oninput="filterUsers()" placeholder="Cari email / username..." type="text"/>
+</div>
+<div class="sidebar-list" id="sidebarUserList">
+<div class="sidebar-empty">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="10" cy="7" r="4"></circle><path d="M19 8v6M22 11h-6"></path></svg>
+<br/>Klik "Member" untuk memuat daftar pengguna.
         </div>
-        <button class="sidebar-close" onclick="closeSidebar()" aria-label="Tutup">
-            <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-    </div>
-    <div class="sidebar-search">
-        <input type="text" id="sidebarSearchInput" placeholder="Cari email / username..." oninput="filterUsers()" />
-    </div>
-    <div class="sidebar-list" id="sidebarUserList">
-        <div class="sidebar-empty">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            <br>Klik "Member" untuk memuat daftar pengguna.
-        </div>
-    </div>
-    <div class="sidebar-footer">
+</div>
+<div class="sidebar-footer">
         Total <strong id="sidebarTotalSaldo">Rp0</strong> saldo beredar
     </div>
 </aside>
-
 <!-- MODAL REJECT -->
 <div class="modal-overlay hidden" id="rejectModal">
-    <div class="modal-box">
-        <h3 id="rejectModalTitle">Tolak Setoran</h3>
-        <p>Alasan penolakan akan ditampilkan ke user di halaman riwayat.</p>
-        <label id="rejectReasonPresetLabel" for="rejectReasonPreset" style="display:block;font-size:12px;font-weight:700;color:var(--text);margin:10px 0 6px;">Pilih alasan penolakan</label>
-        <select id="rejectReasonPreset" class="glass-input" style="width:100%;margin:0 0 10px;" onchange="syncRejectReasonPreset()">
-            <option value="">-- Pilih alasan --</option>
-            <option value="VERIF CAPTCHA">VERIF CAPTCHA</option>
-            <option value="VERIF DISABLED">VERIF DISABLED</option>
-            <option value="UNREGRISTRASI">UNREGRISTRASI</option>
-            <option value="custom">Alasan lainnya</option>
-        </select>
-        <textarea id="rejectReasonInput" placeholder="Tambahkan detail alasan / tulis alasan manual..."></textarea>
-        <div class="modal-actions">
-            <button class="modal-cancel" onclick="closeRejectModal()">Batal</button>
-            <button class="modal-confirm" onclick="confirmReject()">
-                <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;stroke-width:2.5;fill:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+<div class="modal-box">
+<h3 id="rejectModalTitle">Tolak Setoran</h3>
+<p>Alasan penolakan akan ditampilkan ke user di halaman riwayat.</p>
+<label for="rejectReasonPreset" id="rejectReasonPresetLabel" style="display:block;font-size:12px;font-weight:700;color:var(--text);margin:10px 0 6px;">Pilih alasan penolakan</label>
+<select class="glass-input" id="rejectReasonPreset" onchange="syncRejectReasonPreset()" style="width:100%;margin:0 0 10px;">
+<option value="">-- Pilih alasan --</option>
+<option value="VERIF CAPTCHA">VERIF CAPTCHA</option>
+<option value="VERIF DISABLED">VERIF DISABLED</option>
+<option value="UNREGRISTRASI">UNREGRISTRASI</option>
+<option value="custom">Alasan lainnya</option>
+</select>
+<textarea id="rejectReasonInput" placeholder="Tambahkan detail alasan / tulis alasan manual..."></textarea>
+<div class="modal-actions">
+<button class="modal-cancel" onclick="closeRejectModal()">Batal</button>
+<button class="modal-confirm" onclick="confirmReject()">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" style="width:14px;height:14px;stroke:currentColor;stroke-width:2.5;fill:none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m18 6-12 12M6 6l12 12"></path></svg>
                 Tolak
             </button>
-        </div>
-    </div>
 </div>
-
+</div>
+</div>
 <!-- MODAL REVIEW -->
 <div class="modal-overlay hidden" id="reviewModal">
-    <div class="modal-box" style="max-width:440px;">
-        <h3>Review Setoran Gmail</h3>
-        <p>Centang email yang <strong style="color:var(--g-green);">valid</strong>. Email yang tidak dicentang akan ditolak <strong>dan wajib diisi alasan</strong> untuk masing-masing.</p>
-        <div class="review-email-list" id="reviewEmailList"></div>
-        <div class="review-summary">
-            <span><span id="reviewApprovedCount">0</span> dari <span id="reviewTotalCount">0</span> email disetujui</span>
-            <span class="review-total" id="reviewTotalReward">Rp0</span>
-        </div>
-        <div class="review-actions">
-            <button class="btn-check-all" onclick="toggleAllReviewEmails()" id="btnCheckAllReview">
-                <svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor;stroke-width:2.5;fill:none"><polyline points="20 6 9 17 4 12"/></svg>
-                <span id="btnCheckAllText">Centang Semua</span>
-            </button>
-            <button class="modal-confirm" onclick="confirmReviewApprove()">
-                <svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor;stroke-width:2.5;fill:none"><polyline points="20 6 9 17 4 12"/></svg>
-                <span id="btnReviewConfirmText">Setujui</span>
-            </button>
-        </div>
-    </div>
+<div class="modal-box" style="max-width:440px;">
+<h3>Review Setoran Gmail</h3>
+<p>Centang email yang <strong style="color:var(--g-green);">valid</strong>. Email yang tidak dicentang akan ditolak <strong>dan wajib diisi alasan</strong> untuk masing-masing.</p>
+<div class="review-email-list" id="reviewEmailList"></div>
+<div class="review-summary">
+<span><span id="reviewApprovedCount">0</span> dari <span id="reviewTotalCount">0</span> email disetujui</span>
+<span class="review-total" id="reviewTotalReward">Rp0</span>
 </div>
-
+<div class="review-actions">
+<button class="btn-check-all" id="btnCheckAllReview" onclick="toggleAllReviewEmails()">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" style="width:13px;height:13px;stroke:currentColor;stroke-width:2.5;fill:none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polyline points="20 6 9 17 4 12"/></svg>
+<span id="btnCheckAllText">Centang Semua</span>
+</button>
+<button class="modal-confirm" onclick="confirmReviewApprove()">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" style="width:13px;height:13px;stroke:currentColor;stroke-width:2.5;fill:none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polyline points="20 6 9 17 4 12"/></svg>
+<span id="btnReviewConfirmText">Setujui</span>
+</button>
+</div>
+</div>
+</div>
 <!-- MODAL BLACKLIST -->
 <div class="modal-overlay hidden" id="blacklistModal">
-    <div class="modal-box">
-        <h3 id="blacklistModalTitle">Blacklist User</h3>
-        <p id="blacklistModalSub">User tidak akan bisa setor gmail lagi. Alasan akan ditampilkan ke user.</p>
-        <textarea id="blacklistReasonInput" placeholder="Contoh: Email palsu / melanggar rules / spam..."></textarea>
-        <div class="modal-actions">
-            <button class="modal-cancel" onclick="closeBlacklistModal()">Batal</button>
-            <button class="modal-confirm" onclick="confirmBlacklist()">
-                <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;stroke-width:2.5;fill:none"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+<div class="modal-box">
+<h3 id="blacklistModalTitle">Blacklist User</h3>
+<p id="blacklistModalSub">User tidak akan bisa setor gmail lagi. Alasan akan ditampilkan ke user.</p>
+<textarea id="blacklistReasonInput" placeholder="Contoh: Email palsu / melanggar rules / spam..."></textarea>
+<div class="modal-actions">
+<button class="modal-cancel" onclick="closeBlacklistModal()">Batal</button>
+<button class="modal-confirm" onclick="confirmBlacklist()">
+<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" style="width:14px;height:14px;stroke:currentColor;stroke-width:2.5;fill:none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m18 6-12 12M6 6l12 12"></path></svg>
                 Blacklist
             </button>
-        </div>
-    </div>
 </div>
-
+</div>
+</div>
 <div class="toast" id="toast"></div>
-
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-    import { firebaseConfig, ADMIN_PASSWORD } from "./config.js";
+    import { firebaseConfig, ADMIN_PASSWORD, TELEGRAM_BOT_TOKEN, TELEGRAM_JOB_OPEN_CHAT_IDS } from "./config.js";
     import { getDatabase, ref, set, get, update, onValue, push, remove } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
 
 
     const app = initializeApp(firebaseConfig);
+
     const db = getDatabase(app);
+    window.saveAutoCloseTime = async function() {
+        const value = document.getElementById('autoCloseTime').value;
+        try {
+            await update(ref(db, 'jobStatus'), { autoCloseTime: value || null, updatedAt: Date.now() });
+            document.getElementById('autoCloseStatus').textContent = value ? `Setoran akan ditutup otomatis pukul ${value} WIB setiap hari.` : 'Jadwal tutup otomatis dinonaktifkan.';
+            showToast('Jadwal tutup disimpan', 'success');
+        } catch (e) { showToast('Gagal menyimpan jadwal', 'error'); }
+    };
+    let autoCloseLastDay = '';
+    function checkAutoClose(data) {
+        if (!data.autoCloseTime || data.open === false) return;
+        const now = new Date();
+        const parts = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(now);
+        const day = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
+        if (parts >= data.autoCloseTime && autoCloseLastDay !== day) {
+            autoCloseLastDay = day;
+            update(ref(db, 'jobStatus'), { open:false, reason:`Setoran otomatis ditutup pukul ${data.autoCloseTime} WIB.`, autoClosedAt:Date.now(), updatedAt:Date.now() })
+                .then(()=>showToast('Setoran otomatis ditutup sesuai jadwal','success')).catch(console.error);
+        }
+    }
+    setInterval(() => { if (jobDataCache) checkAutoClose(jobDataCache); }, 15000);
+    window.searchSubmissions = async function() {
+        const q = (document.getElementById('submissionSearch').value || '').trim().toLowerCase();
+        const out = document.getElementById('submissionSearchResult');
+        if (!q) { out.textContent = 'Masukkan email Gmail, email akun, atau username untuk mencari.'; return; }
+        out.textContent = 'Mencari setoran...';
+        try {
+            const [ss, us] = await Promise.all([get(ref(db,'submissions')),get(ref(db,'users'))]);
+            const subs = ss.val() || {}, users = us.val() || {};
+            const matches=[];
+            for (const [id, sub] of Object.entries(subs)) {
+                const user = users[sub.userKey] || {};
+                const hay = [sub.content,sub.userKey,user.email,user.username].join(' ').toLowerCase();
+                if (hay.includes(q)) matches.push({id,sub,user});
+            }
+            if (!matches.length) { out.textContent='Setoran tidak ditemukan.'; return; }
+            out.innerHTML = `<b>Ditemukan ${matches.length} setoran:</b><br>` + matches.map(x=>`<div style="padding:8px 0;border-bottom:1px solid var(--card-border)"><b>${escapeHtml(x.user.email || x.sub.userKey || 'Akun tidak diketahui')}</b> · @${escapeHtml(x.user.username || '-')}<br><span>${escapeHtml(x.sub.content || '').slice(0,160)}</span><br><small>Status: ${escapeHtml(x.sub.status || '-')} · ${x.sub.createdAt ? new Date(x.sub.createdAt).toLocaleString('id-ID') : '-'}</small></div>`).join('');
+        } catch(e) { out.textContent='Gagal mencari setoran.'; }
+    };
+
 
     const RATE = 5000; // cadangan tampilan jika jobStatus/rate belum diatur
     const LEGACY_RATE = 4000;
@@ -1099,7 +1159,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px so
             }
             const original = btn.innerHTML;
             btn.classList.add('copied');
-            btn.innerHTML = '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Tersalin';
+            btn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><polyline points="20 6 9 17 4 12"/></svg> Tersalin';
             setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = original; }, 1600);
             showToast('Gmail berhasil disalin', 'success');
         } catch (e) { showToast('Gagal menyalin: ' + e.message, 'error'); }
@@ -1136,6 +1196,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px so
             const data = snap.val() || { open: true };
             jobDataCache = data;
             jobOpenCache = data.open !== false;
+            const timeInput = document.getElementById('autoCloseTime'); if (timeInput && data.autoCloseTime) timeInput.value = data.autoCloseTime;
+            checkAutoClose(data);
             renderRateControl(data);
             renderJobControl(data);
             const ti = document.getElementById('jobTargetInput');
@@ -1240,7 +1302,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px so
             text.textContent = 'JOB DIBUKA';
             btn.className = 'job-toggle-btn close-action';
             btn.disabled = false;
-            btn.innerHTML = '<svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg> Tutup Job (Stop Setoran)';
+            btn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg> Tutup Job (Stop Setoran)';
             reasonInput.value = '';
         } else {
             dot.className = 'job-dot closed';
@@ -1248,7 +1310,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px so
             text.textContent = 'JOB DITUTUP';
             btn.className = 'job-toggle-btn open-action';
             btn.disabled = false;
-            btn.innerHTML = '<svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 019.9-1"/></svg> Buka Job (Mulai Setoran)';
+            btn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 019.9-1"/></svg> Buka Job (Mulai Setoran)';
             reasonInput.value = data.reason || '';
         }
         renderJobTarget();
@@ -1276,6 +1338,58 @@ button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px so
         finally { btn.disabled = false; }
     };
 
+    async function sendJobOpenedTelegram() {
+        const startAt = Number(jobDataCache.targetStartedAt) || 0;
+        const entries = Object.values(jobSlotSubs || {}).filter(sub => {
+            if (!sub || sub.status === 'rejected') return false;
+            return !startAt || (Number(sub.createdAt) || 0) >= startAt;
+        });
+        const emailCount = entries.reduce((sum, sub) => sum + subEmailCount(sub), 0);
+        const target = Number(jobDataCache.target) || 0;
+        const remaining = target > 0 ? Math.max(0, target - emailCount) : null;
+        const percent = target > 0 ? Math.min(100, Math.round(emailCount / target * 100)) : 0;
+        const bar = target > 0
+            ? '▰'.repeat(Math.round(percent / 10)) + '▱'.repeat(10 - Math.round(percent / 10))
+            : 'Tidak dibatasi';
+        const rate = Number(jobDataCache.rate) > 0 ? Number(jobDataCache.rate) : RATE;
+        const now = new Date();
+        const dateText = new Intl.DateTimeFormat('id-ID', { dateStyle: 'full', timeZone: 'Asia/Jakarta' }).format(now);
+        const timeText = new Intl.DateTimeFormat('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Asia/Jakarta', hour12: false }).format(now);
+        const targetText = target > 0 ? `${emailCount.toLocaleString('id-ID')} / ${target.toLocaleString('id-ID')} email` : `${emailCount.toLocaleString('id-ID')} email`;
+        const message = [
+            '<b>🚀 KIRIMGMAIL — JOB DIBUKA</b>',
+            '<i>Setoran baru sudah dapat diterima.</i>',
+            '',
+            '🟢 <b>Status:</b> OPEN',
+            `📅 <b>Tanggal:</b> ${dateText}`,
+            `🕒 <b>Waktu:</b> ${timeText} WIB`,
+            '',
+            '📊 <b>RINGKASAN SETORAN</b>',
+            `✉️ <b>Total email:</b> ${emailCount.toLocaleString('id-ID')} email`,
+            `💰 <b>Rate:</b> ${formatRupiah(rate)} / email`,
+            `🎯 <b>Target:</b> ${target > 0 ? target.toLocaleString('id-ID') + ' email' : 'Tanpa batas'}`,
+            `📈 <b>Progress:</b> ${targetText}`,
+            target > 0 ? `${bar} <b>${percent}%</b>` : '♾️ Kuota tidak dibatasi',
+            target > 0 ? `🧮 <b>Sisa kuota:</b> ${remaining.toLocaleString('id-ID')} email` : '',
+            '',
+            '<i>Notifikasi otomatis dari panel admin KIRIMGMAIL.</i>'
+        ].filter(Boolean).join('\n');
+
+        for (const chatId of TELEGRAM_JOB_OPEN_CHAT_IDS || []) {
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ chat_id: chatId, text: message, parse_mode: 'HTML', disable_web_page_preview: true })
+                });
+                const result = await response.json();
+                if (!result.ok) console.warn('Telegram job-open notification failed:', result);
+            } catch (error) {
+                console.warn('Telegram job-open notification error:', error);
+            }
+        }
+    }
+
     window.toggleJob = async function() {
         const btn = document.getElementById('jobToggleBtn');
         const reason = document.getElementById('jobReasonInput').value.trim();
@@ -1286,9 +1400,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px so
                 showToast('Job ditutup', 'success');
             } else {
                 await update(ref(db, 'jobStatus'), { open: true, reason: '', updatedAt: Date.now() });
+                jobOpenCache = true;
+                jobDataCache = { ...jobDataCache, open: true };
                 showToast('Job dibuka', 'success');
+                await sendJobOpenedTelegram();
             }
-        } catch (e) { showToast('Gagal: ' + e.message, 'error'); btn.disabled = false; }
+        } catch (e) { showToast('Gagal: ' + e.message, 'error'); }
+        finally { btn.disabled = false; }
     };
 
     /* ===== LEADERBOARD ===== */
@@ -1335,7 +1453,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px so
         })).filter(e => e.emailCount > 0).sort((a, b) => b.emailCount - a.emailCount || b.reward - a.reward);
 
         if (arr.length === 0) {
-            listEl.innerHTML = '<div class="empty" style="padding:20px;"><svg viewBox="0 0 24 24" style="width:28px;height:28px;stroke:var(--text-muted);stroke-width:1.6;fill:none;margin-bottom:8px;opacity:.7"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><br>Belum ada setoran minggu ini.</div>';
+            listEl.innerHTML = '<div class="empty" style="padding:20px;"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px;stroke:var(--text-muted);stroke-width:1.6;fill:none;margin-bottom:8px;opacity:.7"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><br>Belum ada setoran minggu ini.</div>';
             return;
         }
 
@@ -1419,7 +1537,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px so
                 <div class="bl-reason"><strong>Alasan:</strong> ${escapeHtml(b.reason)}</div>
                 <div class="bl-actions">
                     <button class="bl-btn unblacklist" onclick="unblacklistUser('${escapeHtml(b.key)}')">
-                        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                        <svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><polyline points="20 6 9 17 4 12"/></svg>
                         Hapus dari Blacklist
                     </button>
                 </div>
@@ -1483,8 +1601,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px so
         try {
             const snap = await get(ref(db, 'submissions'));
             if (!snap.exists()) {
-                pendingList.innerHTML = '<div class="empty"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><br>Tidak ada setoran.</div>';
-                prosesList.innerHTML = '<div class="empty"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><br>Tidak ada setoran diproses.</div>';
+                pendingList.innerHTML = '<div class="empty"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><br>Tidak ada setoran.</div>';
+                prosesList.innerHTML = '<div class="empty"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><br>Tidak ada setoran diproses.</div>';
                 document.getElementById('countPending').textContent = '0';
                 document.getElementById('countProses').textContent = '0';
                 return;
@@ -1508,8 +1626,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px so
     async function renderSubList(container, entries, mode) {
         if (entries.length === 0) {
             container.innerHTML = mode === 'pending'
-                ? '<div class="empty"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><br>Tidak ada setoran baru.</div>'
-                : '<div class="empty"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><br>Tidak ada setoran diproses.</div>';
+                ? '<div class="empty"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><polyline points="20 6 9 17 4 12"/></svg><br>Tidak ada setoran baru.</div>'
+                : '<div class="empty"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><br>Tidak ada setoran diproses.</div>';
             return;
         }
         container.innerHTML = '';
@@ -1527,8 +1645,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px so
                     <div class="card-title">Setoran Gmail <span style="color:var(--g-blue-dark);font-size:12px;">(${emailCount} email)</span></div>
                     <span class="card-status ${isProses ? 'proses' : 'pending'}">
                         ${isProses
-                            ? '<svg viewBox="0 0 24 24" style="width:10px;height:10px;stroke:currentColor;stroke-width:2.5;fill:none"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Diproses'
-                            : '<svg viewBox="0 0 24 24" style="width:10px;height:10px;stroke:currentColor;stroke-width:2.5;fill:none"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Pending'}
+                            ? '<svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:10px;height:10px;stroke:currentColor;stroke-width:2.5;fill:none"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Diproses'
+                            : '<svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:10px;height:10px;stroke:currentColor;stroke-width:2.5;fill:none"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Pending'}
                     </span>
                 </div>
                 <div class="card-meta">
@@ -1541,24 +1659,24 @@ button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px so
                     <div class="gmail-box">
                         <span class="gmail-text">${escapeHtml(sub.content)}</span>
                         <button class="btn-copy" onclick="copyGmail(this.closest('.gmail-box').querySelector('.gmail-text').textContent, this)">
-                            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                            <svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
                             Salin
                         </button>
                     </div>
                 </div>
                 <div class="action-btns">
                     ${!isProses ? `<button class="btn-process" onclick="processSub('${id}')">
-                        <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                        <svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
                         Proses
                     </button>` : `<button class="btn-process" disabled>
-                        <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                        <svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
                         Diproses
                     </button>`}
                     ${emailCount > 1
-                        ? `<button class="btn-approve" onclick="openReviewModal('${id}', '${sub.userKey}')"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Review (${emailCount} email)</button>`
-                        : `<button class="btn-approve" onclick="approveSub('${id}', '${sub.userKey}')"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Setuju (${formatRupiah(totalReward)})</button>`
+                        ? `<button class="btn-approve" onclick="openReviewModal('${id}', '${sub.userKey}')"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><polyline points="20 6 9 17 4 12"/></svg> Review (${emailCount} email)</button>`
+                        : `<button class="btn-approve" onclick="approveSub('${id}', '${sub.userKey}')"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><polyline points="20 6 9 17 4 12"/></svg> Setuju (${formatRupiah(totalReward)})</button>`
                     }
-                    <button class="btn-reject" onclick="openRejectModal('sub', '${id}', '${sub.userKey}', 0)"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Tolak</button>
+                    <button class="btn-reject" onclick="openRejectModal('sub', '${id}', '${sub.userKey}', 0)"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Tolak</button>
                 </div>
             `;
             container.appendChild(div);
@@ -1570,9 +1688,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px so
         list.innerHTML = '<div class="empty">Memuat data...</div>';
         try {
             const snap = await get(ref(db, 'withdrawals'));
-            if (!snap.exists()) { list.innerHTML = '<div class="empty"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg><br>Tidak ada Withdraw pending.</div>'; return; }
+            if (!snap.exists()) { list.innerHTML = '<div class="empty"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><path d="M12 19V5M5 12l7-7 7 7"/></svg><br>Tidak ada Withdraw pending.</div>'; return; }
             const pending = Object.entries(snap.val()).filter(([id, wd]) => wd.status === 'pending').sort((a, b) => a[1].createdAt - b[1].createdAt);
-            if (pending.length === 0) { list.innerHTML = '<div class="empty"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><br>Tidak ada WD pending.</div>'; return; }
+            if (pending.length === 0) { list.innerHTML = '<div class="empty"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><polyline points="20 6 9 17 4 12"/></svg><br>Tidak ada WD pending.</div>'; return; }
             list.innerHTML = '';
             for (const [id, wd] of pending) {
                 const userSnap = await get(ref(db, 'users/' + wd.userKey));
@@ -1594,8 +1712,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px so
                         <strong>Waktu:</strong> ${new Date(wd.createdAt).toLocaleString('id-ID')}
                     </div>
                     <div class="action-btns">
-                        <button class="btn-approve" onclick="approveWd('${id}', '${wd.userKey}', ${wd.amount})"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Setuju</button>
-                        <button class="btn-reject" onclick="openRejectModal('wd', '${id}', '${wd.userKey}', ${wd.amount})"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Tolak</button>
+                        <button class="btn-approve" onclick="approveWd('${id}', '${wd.userKey}', ${wd.amount})"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><polyline points="20 6 9 17 4 12"/></svg> Setuju</button>
+                        <button class="btn-reject" onclick="openRejectModal('wd', '${id}', '${wd.userKey}', ${wd.amount})"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Tolak</button>
                     </div>
                 `;
                 list.appendChild(div);
@@ -1890,7 +2008,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px so
                 get(ref(db, 'submissions'))
             ]);
             if (!usersSnap.exists()) {
-                listEl.innerHTML = '<div class="sidebar-empty"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/></svg><br>Belum ada pengguna terdaftar.</div>';
+                listEl.innerHTML = '<div class="sidebar-empty"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/></svg><br>Belum ada pengguna terdaftar.</div>';
                 countEl.textContent = '0 pengguna';
                 totalEl.textContent = 'Rp0';
                 return;
@@ -1949,7 +2067,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px so
             return `
             <div class="user-card ${isBL ? 'blacklisted' : ''}">
                 <div class="user-card-username">
-                    <svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:var(--g-blue);stroke-width:2.5;fill:none"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;stroke:var(--g-blue);stroke-width:2.5;fill:none"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                     <strong>${escapeHtml(u.username)}</strong>
                     ${isBL ? '<span class="user-card-blacklist-tag">BLACKLISTED</span>' : ''}
                 </div>
@@ -1962,7 +2080,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px so
                     <span class="user-card-label">Password</span>
                     <span class="user-card-value">
                         <span class="user-card-pass" onclick="togglePassword(this, '${escapeHtml(u.password)}')" title="Klik untuk lihat/sembunyikan">
-                            <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            <svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                             <span class="pass-text">••••••</span>
                         </span>
                     </span>
@@ -1987,11 +2105,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px so
                 </div>
                 ${isBL
                     ? `<button class="btn-blacklist-user" style="background:var(--success-bg);border-color:var(--success-border);color:var(--success);" onclick="unblacklistUser('${escapeHtml(u.key)}')">
-                        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                        <svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><polyline points="20 6 9 17 4 12"/></svg>
                         Hapus dari Blacklist
                        </button>`
                     : `<button class="btn-blacklist-user" onclick="openBlacklistModal('${escapeHtml(u.key)}', '${escapeHtml(u.email)}', '${escapeHtml(u.username)}')">
-                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+                        <svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
                         Blacklist User Ini
                        </button>`
                 }
@@ -2132,7 +2250,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px so
         const btn = document.getElementById('csSaveBtn');
         const original = btn.innerHTML;
         btn.disabled = true;
-        btn.innerHTML = '<svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;stroke-width:2.5;fill:none;animation:spin 1s linear infinite"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg> Menyimpan...';
+        btn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;stroke:currentColor;stroke-width:2.5;fill:none;animation:spin 1s linear infinite"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg> Menyimpan...';
         try {
             const updates = {};
             for (const n of [1, 2]) {
@@ -2338,7 +2456,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px so
             const summaryEl = document.getElementById('rekapSummary');
             summaryEl.innerHTML = `
                 <div class="rekap-summary-title">
-                    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                    <svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><polyline points="20 6 9 17 4 12"/></svg>
                     Rekap Selesai Diproses
                 </div>
                 <div class="rekap-row"><span>Email disetujui</span><strong>${stats.approvedEmails}</strong></div>
@@ -2381,4 +2499,4 @@ button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px so
     });
 </script>
 </body>
-  </html>
+</html>
