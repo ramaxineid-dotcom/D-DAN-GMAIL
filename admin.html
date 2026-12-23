@@ -635,12 +635,20 @@ button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px so
 
 
 
+
+.fa-icon { display:inline-flex; align-items:center; justify-content:center; line-height:1; font-size:20px; width:1.25em; min-width:1.25em; vertical-align:-.08em; color:inherit; }
+button .fa-icon, .tab-btn .fa-icon, .nav-item .fa-icon { pointer-events:none; }
+.bottom-nav .fa-icon, .nav-btn .fa-icon, .nav-item .fa-icon { font-size:24px !important; }
+:is(.dash-stat-icon,.channel-icon,.dash-action-icon,.lb-modal-icon,.ref-modal-icon,.qris-upload-icon,.cs-modal-icon,.toast-icon,.wd-check,.cs-float-btn,.acc-avatar-edit,.qris-remove-btn,.overlay) .fa-icon { color:#fff; }
+i.fa-icon { display:inline-flex; align-items:center; justify-content:center; text-align:center; }
+
 </style>
 <style>
 .ui-icon{width:1.12em;height:1.12em;display:inline-block;vertical-align:-.18em;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ui-icon.spin-icon{animation:spin .9s linear infinite}
 button .ui-icon{pointer-events:none}
-</style></head>
+</style><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
+</head>
 <body>
 <div class="container" id="loginPage">
 <div class="login-box liquid">
@@ -655,7 +663,7 @@ button .ui-icon{pointer-events:none}
 </div>
 <div class="login-btn-wrap">
 <button class="btn-login" onclick="doAdminLogin()">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><path d="m10 17 5-5-5-5"></path><path d="M15 12H3"></path></svg>
+<i class="fa-solid fa-right-to-bracket fa-icon" aria-hidden="true" style="font-size:16px"></i>
                 Masuk
             </button>
 </div>
@@ -672,11 +680,11 @@ button .ui-icon{pointer-events:none}
 </div>
 <div style="display:flex;gap:6px;flex-shrink:0;">
 <button class="sidebar-toggle" onclick="openSidebar()" title="Daftar Member">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="4"></circle><path d="M5 21a7 7 0 0 1 14 0"></path></svg>
+<i class="fa-solid fa-users fa-icon" aria-hidden="true"></i>
                 Member
             </button>
 <button class="logout-btn" onclick="doAdminLogout()">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><path d="m10 17 5-5-5-5"></path><path d="M15 12H3"></path></svg>
+<i class="fa-solid fa-right-from-bracket fa-icon" aria-hidden="true"></i>
                 Logout
             </button>
 </div>
@@ -684,7 +692,7 @@ button .ui-icon{pointer-events:none}
 <!-- TAB: HOME -->
 <div class="tab-content" id="tab-home">
 <div class="section-title">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+<i class="fa-solid fa-briefcase fa-icon" aria-hidden="true"></i>
 <span>Kontrol Job</span>
 </div>
 <div class="job-panel liquid">
@@ -707,11 +715,11 @@ button .ui-icon{pointer-events:none}
 </div>
 </div>
 <button class="job-toggle-btn" disabled="" id="jobToggleBtn" onclick="toggleJob()">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"></path><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z"></path></svg> Memuat...
+<i class="fa-solid fa-spinner fa-spin fa-icon" aria-hidden="true"></i> Memuat...
             </button>
 </div>
 <div class="section-title">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h4"/><path d="M16 14h1"/></svg>
+<i class="fa-solid fa-tag fa-icon" aria-hidden="true"></i>
 <span>Rate Setoran</span>
 </div>
 <div class="card liquid" style="padding:16px;">
@@ -720,7 +728,7 @@ button .ui-icon{pointer-events:none}
 <input autocomplete="off" class="glass-input" id="rateInput" inputmode="numeric" min="1" placeholder="Contoh: 5000" step="1" style="width:100%;margin-bottom:10px;position:relative;z-index:2;" type="number"/>
 <button class="job-toggle-btn open-action" id="rateSaveBtn" onclick="saveRate()">Simpan Rate</button>
 </div>
-<div class="section-title"><svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Jadwal Tutup Setoran</span></div>
+<div class="section-title"><i class="fa-solid fa-calendar-days fa-icon" aria-hidden="true"></i><span>Jadwal Tutup Setoran</span></div>
 <div class="card liquid" style="padding:16px;margin-bottom:18px;">
 <label style="display:block;font-size:12px;font-weight:700;margin-bottom:8px;position:relative;z-index:2;">Jam tutup otomatis (WIB)</label>
 <div style="display:flex;gap:9px;align-items:center;position:relative;z-index:2;">
@@ -731,7 +739,7 @@ button .ui-icon{pointer-events:none}
 <div id="autoCloseStatus" style="font-size:11px;margin-top:8px;position:relative;z-index:2;color:var(--g-blue-dark);"></div>
 </div>
 <div class="section-title">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"></path><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z"></path></svg>
+<i class="fa-solid fa-key fa-icon" aria-hidden="true"></i>
 <span>Password Rules</span>
 </div>
 <div class="card liquid" style="padding:16px;">
@@ -743,16 +751,16 @@ button .ui-icon{pointer-events:none}
 <button class="job-toggle-btn open-action" onclick="savePasswordRules()">Simpan Password Rules</button>
 </div>
 <div class="section-title">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4"/></svg>
+<i class="fa-solid fa-trophy fa-icon" aria-hidden="true"></i>
 <span>Leaderboard Mingguan</span>
 </div>
 <div class="card liquid" style="padding:16px;">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;position:relative;z-index:2;flex-wrap:wrap;gap:8px;">
 <div style="font-size:12px;color:var(--text-secondary);font-weight:600;">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" style="width:14px;height:14px;vertical-align:-2px;margin-right:4px;stroke:var(--g-blue-dark);stroke-width:2;fill:none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="M12 11v5m0-9h.01"></path></svg> Periode: <strong id="lbPeriod" style="color:var(--g-blue-dark);">-</strong>
+<i class="fa-solid fa-calendar-week fa-icon" aria-hidden="true" style="width:14px;height:14px;vertical-align:-2px;margin-right:4px;stroke:var(--g-blue-dark);stroke-width:2;fill:none"></i> Periode: <strong id="lbPeriod" style="color:var(--g-blue-dark);">-</strong>
 </div>
 <button onclick="resetLeaderboardManual()" style="padding:7px 12px;border-radius:9px;border:1px solid var(--danger-border);background:var(--danger-bg);color:var(--danger);font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" style="width:12px;height:12px;stroke:currentColor;stroke-width:2.5;fill:none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="M12 11v5m0-9h.01"></path></svg>
+<i class="fa-solid fa-rotate-left fa-icon" aria-hidden="true" style="font-size:12px"></i>
                     Reset
                 </button>
 </div>
@@ -761,7 +769,7 @@ button .ui-icon{pointer-events:none}
 </div>
 </div>
 <div class="section-title">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"></path><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z"></path></svg>
+<i class="fa-solid fa-user-slash fa-icon" aria-hidden="true"></i>
 <span>Blacklist User</span>
 </div>
 <div class="card liquid" style="padding:16px;">
@@ -776,21 +784,21 @@ button .ui-icon{pointer-events:none}
 <!-- TAB: SETOR (dipisah pending vs proses) -->
 <div class="tab-content hidden" id="tab-setor">
 <div class="section-title">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 4.5 21 2l-2.5 17-5.2-5.2L10 21l-2-9-4-7.5Z"/><path d="m8 12 7-6"/></svg>
+<i class="fa-solid fa-inbox fa-icon" aria-hidden="true"></i>
 <span>Setoran Masuk</span>
 </div>
 <div class="card liquid" style="padding:14px;margin-bottom:12px;">
 <label style="display:block;font-size:12px;font-weight:700;margin-bottom:7px;position:relative;z-index:2;">Cari setoran / identitas pengirim</label>
-<div style="display:flex;gap:8px;position:relative;z-index:2;"><input class="glass-input" id="submissionSearch" placeholder="Masukkan email Gmail, email akun, atau username..." style="flex:1;min-width:0;"><button class="job-toggle-btn open-action" onclick="searchSubmissions()" style="width:auto;padding:9px 13px;"><svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg> Cari</button></input></div>
+<div style="display:flex;gap:8px;position:relative;z-index:2;"><input class="glass-input" id="submissionSearch" placeholder="Masukkan email Gmail, email akun, atau username..." style="flex:1;min-width:0;"><button class="job-toggle-btn open-action" onclick="searchSubmissions()" style="width:auto;padding:9px 13px;"><i class="fa-solid fa-magnifying-glass fa-icon" aria-hidden="true"></i> Cari</button></input></div>
 <div id="submissionSearchResult" style="font-size:12px;margin-top:9px;position:relative;z-index:2;color:var(--text-secondary);"></div>
 </div>
 <div class="subtab-row">
 <button class="subtab-btn active" data-subtab="new" onclick="switchSubtab('new')">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" style="width:13px;height:13px;stroke:currentColor;stroke-width:2.5;fill:none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3 7 9 6 9-6"></path></svg>
+<i class="fa-solid fa-inbox fa-icon" aria-hidden="true" style="font-size:13px"></i>
                 Setoran Baru <span class="subtab-count" id="countPending">0</span>
 </button>
 <button class="subtab-btn" data-subtab="proses" onclick="switchSubtab('proses')">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" style="width:13px;height:13px;stroke:currentColor;stroke-width:2.5;fill:none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+<i class="fa-solid fa-spinner fa-spin fa-icon" aria-hidden="true" style="font-size:13px"></i>
                 Sedang Diproses <span class="subtab-count" id="countProses">0</span>
 </button>
 </div>
@@ -800,7 +808,7 @@ button .ui-icon{pointer-events:none}
 <!-- TAB: REKAP -->
 <div class="tab-content hidden" id="tab-rekap">
 <div class="section-title">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"></path><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z"></path></svg>
+<i class="fa-solid fa-chart-column fa-icon" aria-hidden="true"></i>
 <span>Rekap Laporan</span>
 </div>
 <div class="rekap-card liquid">
@@ -845,7 +853,7 @@ Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis diang
 <small style="display:block;margin-top:6px;color:var(--muted);font-size:11px;">Pilih alasan dari daftar atau ketik alasan sendiri. Teks manual akan digunakan jika diisi.</small>
 </div>
 <button class="rekap-process-btn" id="rekapProcessBtn" onclick="processRekap()">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="M12 11v5m0-9h.01"></path></svg>
+<i class="fa-solid fa-gears fa-icon" aria-hidden="true"></i>
 <span id="rekapProcessBtnText">Proses Rekap</span>
 </button>
 <div class="rekap-summary" id="rekapSummary"></div>
@@ -854,12 +862,12 @@ Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis diang
 <!-- TAB: LAINNYA -->
 <div class="tab-content hidden" id="tab-lainnya">
 <div class="section-title">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="5" width="19" height="14" rx="2.2"/><path d="M2.5 9h19M16 14h2.5"/><path d="M6 5V3.5h12V5"/></svg>
+<i class="fa-solid fa-money-bill-transfer fa-icon" aria-hidden="true"></i>
 <span>Withdraw Pending</span>
 </div>
 <div id="listWithdrawals"></div>
 <div class="section-title">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"></path><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z"></path></svg>
+<i class="fa-solid fa-headset fa-icon" aria-hidden="true"></i>
 <span>Kelola CS Admin</span>
 </div>
 <div class="cs-settings-card liquid">
@@ -868,7 +876,7 @@ Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis diang
 <div class="cs-admin-avatar-preview a1" id="csPfpPreview1" onclick="document.getElementById('csPfpInput1').click()">
 <span id="csPfpInitial1">1</span>
 <div class="overlay">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect height="18" rx="2" width="18" x="3" y="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg>
+<i class="fa-solid fa-camera fa-icon" aria-hidden="true"></i>
 <span>Ganti</span>
 </div>
 </div>
@@ -877,11 +885,11 @@ Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis diang
 <div class="cs-admin-header-sub" id="csPfpStatus1">Belum ada foto</div>
 </div>
 <button class="cs-upload-btn" onclick="document.getElementById('csPfpInput1').click()">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect height="18" rx="2" width="18" x="3" y="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg>
+<i class="fa-solid fa-image fa-icon" aria-hidden="true"></i>
                         Galeri
                     </button>
 <button class="cs-remove-btn" id="csRemoveBtn1" onclick="removePfp(1)" style="display:none;">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m18 6-12 12M6 6l12 12"></path></svg>
+<i class="fa-solid fa-trash fa-icon" aria-hidden="true"></i>
 </button>
 <input accept="image/*" id="csPfpInput1" onchange="uploadPfp(event, 1)" style="display:none;" type="file">
 </input></div>
@@ -895,7 +903,7 @@ Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis diang
 <div class="cs-admin-avatar-preview a2" id="csPfpPreview2" onclick="document.getElementById('csPfpInput2').click()">
 <span id="csPfpInitial2">2</span>
 <div class="overlay">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect height="18" rx="2" width="18" x="3" y="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg>
+<i class="fa-solid fa-camera fa-icon" aria-hidden="true"></i>
 <span>Ganti</span>
 </div>
 </div>
@@ -904,11 +912,11 @@ Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis diang
 <div class="cs-admin-header-sub" id="csPfpStatus2">Belum ada foto</div>
 </div>
 <button class="cs-upload-btn" onclick="document.getElementById('csPfpInput2').click()">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect height="18" rx="2" width="18" x="3" y="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg>
+<i class="fa-solid fa-image fa-icon" aria-hidden="true"></i>
                         Galeri
                     </button>
 <button class="cs-remove-btn" id="csRemoveBtn2" onclick="removePfp(2)" style="display:none;">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m18 6-12 12M6 6l12 12"></path></svg>
+<i class="fa-solid fa-trash fa-icon" aria-hidden="true"></i>
 </button>
 <input accept="image/*" id="csPfpInput2" onchange="uploadPfp(event, 2)" style="display:none;" type="file"/>
 </div>
@@ -918,7 +926,7 @@ Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis diang
 </div>
 </div>
 <button class="cs-save-all-btn" id="csSaveBtn" onclick="saveCsSettings()">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="M12 11v5m0-9h.01"></path></svg>
+<i class="fa-solid fa-floppy-disk fa-icon" aria-hidden="true"></i>
                 Simpan Semua Perubahan
             </button>
 </div>
@@ -926,19 +934,19 @@ Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis diang
 <!-- BOTTOM NAV (Member dihapus, tinggal 4) -->
 <nav class="bottom-nav">
 <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1Z"></path></svg>
+<i class="fa-solid fa-house fa-icon" aria-hidden="true"></i>
             Home
         </button>
 <button class="nav-btn" data-tab="setor" onclick="switchTab('setor')">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg>
+<i class="fa-solid fa-inbox fa-icon" aria-hidden="true"></i>
             Setor
         </button>
 <button class="nav-btn" data-tab="rekap" onclick="switchTab('rekap')">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-5 5"></path></svg>
+<i class="fa-solid fa-chart-column fa-icon" aria-hidden="true"></i>
             Rekap
         </button>
 <button class="nav-btn" data-tab="lainnya" onclick="switchTab('lainnya')">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"></path><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z"></path></svg>
+<i class="fa-solid fa-ellipsis fa-icon" aria-hidden="true"></i>
             Lainnya
         </button>
 </nav>
@@ -952,7 +960,7 @@ Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis diang
 <div class="sidebar-sub" id="sidebarUserCount">Memuat...</div>
 </div>
 <button aria-label="Tutup" class="sidebar-close" onclick="closeSidebar()">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m18 6-12 12M6 6l12 12"></path></svg>
+<i class="fa-solid fa-xmark fa-icon" aria-hidden="true"></i>
 </button>
 </div>
 <div class="sidebar-search">
@@ -960,7 +968,7 @@ Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis diang
 </div>
 <div class="sidebar-list" id="sidebarUserList">
 <div class="sidebar-empty">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="10" cy="7" r="4"></circle><path d="M19 8v6M22 11h-6"></path></svg>
+<i class="fa-solid fa-users fa-icon" aria-hidden="true"></i>
 <br/>Klik "Member" untuk memuat daftar pengguna.
         </div>
 </div>
@@ -985,7 +993,7 @@ Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis diang
 <div class="modal-actions">
 <button class="modal-cancel" onclick="closeRejectModal()">Batal</button>
 <button class="modal-confirm" onclick="confirmReject()">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" style="width:14px;height:14px;stroke:currentColor;stroke-width:2.5;fill:none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m18 6-12 12M6 6l12 12"></path></svg>
+<i class="fa-solid fa-ban fa-icon" aria-hidden="true" style="font-size:14px"></i>
                 Tolak
             </button>
 </div>
@@ -1003,11 +1011,11 @@ Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis diang
 </div>
 <div class="review-actions">
 <button class="btn-check-all" id="btnCheckAllReview" onclick="toggleAllReviewEmails()">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" style="width:13px;height:13px;stroke:currentColor;stroke-width:2.5;fill:none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polyline points="20 6 9 17 4 12"/></svg>
+<i class="fa-solid fa-check-double fa-icon" aria-hidden="true" style="font-size:13px"></i>
 <span id="btnCheckAllText">Centang Semua</span>
 </button>
 <button class="modal-confirm" onclick="confirmReviewApprove()">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" style="width:13px;height:13px;stroke:currentColor;stroke-width:2.5;fill:none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polyline points="20 6 9 17 4 12"/></svg>
+<i class="fa-solid fa-check fa-icon" aria-hidden="true" style="font-size:13px"></i>
 <span id="btnReviewConfirmText">Setujui</span>
 </button>
 </div>
@@ -1022,7 +1030,7 @@ Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis diang
 <div class="modal-actions">
 <button class="modal-cancel" onclick="closeBlacklistModal()">Batal</button>
 <button class="modal-confirm" onclick="confirmBlacklist()">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" style="width:14px;height:14px;stroke:currentColor;stroke-width:2.5;fill:none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m18 6-12 12M6 6l12 12"></path></svg>
+<i class="fa-solid fa-user-slash fa-icon" aria-hidden="true" style="font-size:14px"></i>
                 Blacklist
             </button>
 </div>
@@ -1159,7 +1167,7 @@ Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis diang
             }
             const original = btn.innerHTML;
             btn.classList.add('copied');
-            btn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><polyline points="20 6 9 17 4 12"/></svg> Tersalin';
+            btn.innerHTML = '<i class="fa-solid fa-check fa-icon" aria-hidden="true"></i> Tersalin';
             setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = original; }, 1600);
             showToast('Gmail berhasil disalin', 'success');
         } catch (e) { showToast('Gagal menyalin: ' + e.message, 'error'); }
@@ -1302,7 +1310,7 @@ Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis diang
             text.textContent = 'JOB DIBUKA';
             btn.className = 'job-toggle-btn close-action';
             btn.disabled = false;
-            btn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg> Tutup Job (Stop Setoran)';
+            btn.innerHTML = '<i class="fa-solid fa-stop fa-icon" aria-hidden="true"></i> Tutup Job (Stop Setoran)';
             reasonInput.value = '';
         } else {
             dot.className = 'job-dot closed';
@@ -1310,7 +1318,7 @@ Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis diang
             text.textContent = 'JOB DITUTUP';
             btn.className = 'job-toggle-btn open-action';
             btn.disabled = false;
-            btn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 019.9-1"/></svg> Buka Job (Mulai Setoran)';
+            btn.innerHTML = '<i class="fa-solid fa-play fa-icon" aria-hidden="true"></i> Buka Job (Mulai Setoran)';
             reasonInput.value = data.reason || '';
         }
         renderJobTarget();
@@ -1453,7 +1461,7 @@ Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis diang
         })).filter(e => e.emailCount > 0).sort((a, b) => b.emailCount - a.emailCount || b.reward - a.reward);
 
         if (arr.length === 0) {
-            listEl.innerHTML = '<div class="empty" style="padding:20px;"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px;stroke:var(--text-muted);stroke-width:1.6;fill:none;margin-bottom:8px;opacity:.7"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><br>Belum ada setoran minggu ini.</div>';
+            listEl.innerHTML = '<div class="empty" style="padding:20px;"><i class="fa-solid fa-trophy fa-icon" aria-hidden="true" style="font-size:28px;margin-bottom:8px;opacity:.7"></i><br>Belum ada setoran minggu ini.</div>';
             return;
         }
 
@@ -1537,7 +1545,7 @@ Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis diang
                 <div class="bl-reason"><strong>Alasan:</strong> ${escapeHtml(b.reason)}</div>
                 <div class="bl-actions">
                     <button class="bl-btn unblacklist" onclick="unblacklistUser('${escapeHtml(b.key)}')">
-                        <svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><polyline points="20 6 9 17 4 12"/></svg>
+                        <i class="fa-solid fa-user-check fa-icon" aria-hidden="true"></i>
                         Hapus dari Blacklist
                     </button>
                 </div>
@@ -1601,8 +1609,8 @@ Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis diang
         try {
             const snap = await get(ref(db, 'submissions'));
             if (!snap.exists()) {
-                pendingList.innerHTML = '<div class="empty"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><br>Tidak ada setoran.</div>';
-                prosesList.innerHTML = '<div class="empty"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><br>Tidak ada setoran diproses.</div>';
+                pendingList.innerHTML = '<div class="empty"><i class="fa-solid fa-inbox fa-icon" aria-hidden="true"></i><br>Tidak ada setoran.</div>';
+                prosesList.innerHTML = '<div class="empty"><i class="fa-solid fa-spinner fa-spin fa-icon" aria-hidden="true"></i><br>Tidak ada setoran diproses.</div>';
                 document.getElementById('countPending').textContent = '0';
                 document.getElementById('countProses').textContent = '0';
                 return;
@@ -1626,8 +1634,8 @@ Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis diang
     async function renderSubList(container, entries, mode) {
         if (entries.length === 0) {
             container.innerHTML = mode === 'pending'
-                ? '<div class="empty"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><polyline points="20 6 9 17 4 12"/></svg><br>Tidak ada setoran baru.</div>'
-                : '<div class="empty"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><br>Tidak ada setoran diproses.</div>';
+                ? '<div class="empty"><i class="fa-solid fa-inbox fa-icon" aria-hidden="true"></i><br>Tidak ada setoran baru.</div>'
+                : '<div class="empty"><i class="fa-solid fa-spinner fa-spin fa-icon" aria-hidden="true"></i><br>Tidak ada setoran diproses.</div>';
             return;
         }
         container.innerHTML = '';
@@ -1645,8 +1653,8 @@ Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis diang
                     <div class="card-title">Setoran Gmail <span style="color:var(--g-blue-dark);font-size:12px;">(${emailCount} email)</span></div>
                     <span class="card-status ${isProses ? 'proses' : 'pending'}">
                         ${isProses
-                            ? '<svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:10px;height:10px;stroke:currentColor;stroke-width:2.5;fill:none"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Diproses'
-                            : '<svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:10px;height:10px;stroke:currentColor;stroke-width:2.5;fill:none"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Pending'}
+                            ? '<i class="fa-solid fa-spinner fa-spin fa-icon" aria-hidden="true" style="font-size:10px"></i> Diproses'
+                            : '<i class="fa-solid fa-clock fa-icon" aria-hidden="true" style="font-size:10px"></i> Pending'}
                     </span>
                 </div>
                 <div class="card-meta">
@@ -1659,24 +1667,24 @@ Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis diang
                     <div class="gmail-box">
                         <span class="gmail-text">${escapeHtml(sub.content)}</span>
                         <button class="btn-copy" onclick="copyGmail(this.closest('.gmail-box').querySelector('.gmail-text').textContent, this)">
-                            <svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                            <i class="fa-solid fa-copy fa-icon" aria-hidden="true"></i>
                             Salin
                         </button>
                     </div>
                 </div>
                 <div class="action-btns">
                     ${!isProses ? `<button class="btn-process" onclick="processSub('${id}')">
-                        <svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                        <i class="fa-solid fa-gears fa-icon" aria-hidden="true"></i>
                         Proses
                     </button>` : `<button class="btn-process" disabled>
-                        <svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                        <i class="fa-solid fa-spinner fa-spin fa-icon" aria-hidden="true"></i>
                         Diproses
                     </button>`}
                     ${emailCount > 1
-                        ? `<button class="btn-approve" onclick="openReviewModal('${id}', '${sub.userKey}')"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><polyline points="20 6 9 17 4 12"/></svg> Review (${emailCount} email)</button>`
-                        : `<button class="btn-approve" onclick="approveSub('${id}', '${sub.userKey}')"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><polyline points="20 6 9 17 4 12"/></svg> Setuju (${formatRupiah(totalReward)})</button>`
+                        ? `<button class="btn-approve" onclick="openReviewModal('${id}', '${sub.userKey}')"><i class="fa-solid fa-list-check fa-icon" aria-hidden="true"></i> Review (${emailCount} email)</button>`
+                        : `<button class="btn-approve" onclick="approveSub('${id}', '${sub.userKey}')"><i class="fa-solid fa-check fa-icon" aria-hidden="true"></i> Setuju (${formatRupiah(totalReward)})</button>`
                     }
-                    <button class="btn-reject" onclick="openRejectModal('sub', '${id}', '${sub.userKey}', 0)"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Tolak</button>
+                    <button class="btn-reject" onclick="openRejectModal('sub', '${id}', '${sub.userKey}', 0)"><i class="fa-solid fa-xmark fa-icon" aria-hidden="true"></i> Tolak</button>
                 </div>
             `;
             container.appendChild(div);
@@ -1688,9 +1696,9 @@ Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis diang
         list.innerHTML = '<div class="empty">Memuat data...</div>';
         try {
             const snap = await get(ref(db, 'withdrawals'));
-            if (!snap.exists()) { list.innerHTML = '<div class="empty"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><path d="M12 19V5M5 12l7-7 7 7"/></svg><br>Tidak ada Withdraw pending.</div>'; return; }
+            if (!snap.exists()) { list.innerHTML = '<div class="empty"><i class="fa-solid fa-money-bill-transfer fa-icon" aria-hidden="true"></i><br>Tidak ada Withdraw pending.</div>'; return; }
             const pending = Object.entries(snap.val()).filter(([id, wd]) => wd.status === 'pending').sort((a, b) => a[1].createdAt - b[1].createdAt);
-            if (pending.length === 0) { list.innerHTML = '<div class="empty"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><polyline points="20 6 9 17 4 12"/></svg><br>Tidak ada WD pending.</div>'; return; }
+            if (pending.length === 0) { list.innerHTML = '<div class="empty"><i class="fa-solid fa-money-bill-transfer fa-icon" aria-hidden="true"></i><br>Tidak ada WD pending.</div>'; return; }
             list.innerHTML = '';
             for (const [id, wd] of pending) {
                 const userSnap = await get(ref(db, 'users/' + wd.userKey));
@@ -1712,8 +1720,8 @@ Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis diang
                         <strong>Waktu:</strong> ${new Date(wd.createdAt).toLocaleString('id-ID')}
                     </div>
                     <div class="action-btns">
-                        <button class="btn-approve" onclick="approveWd('${id}', '${wd.userKey}', ${wd.amount})"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><polyline points="20 6 9 17 4 12"/></svg> Setuju</button>
-                        <button class="btn-reject" onclick="openRejectModal('wd', '${id}', '${wd.userKey}', ${wd.amount})"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Tolak</button>
+                        <button class="btn-approve" onclick="approveWd('${id}', '${wd.userKey}', ${wd.amount})"><i class="fa-solid fa-check fa-icon" aria-hidden="true"></i> Setuju</button>
+                        <button class="btn-reject" onclick="openRejectModal('wd', '${id}', '${wd.userKey}', ${wd.amount})"><i class="fa-solid fa-xmark fa-icon" aria-hidden="true"></i> Tolak</button>
                     </div>
                 `;
                 list.appendChild(div);
@@ -2008,7 +2016,7 @@ Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis diang
                 get(ref(db, 'submissions'))
             ]);
             if (!usersSnap.exists()) {
-                listEl.innerHTML = '<div class="sidebar-empty"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/></svg><br>Belum ada pengguna terdaftar.</div>';
+                listEl.innerHTML = '<div class="sidebar-empty"><i class="fa-solid fa-users fa-icon" aria-hidden="true"></i><br>Belum ada pengguna terdaftar.</div>';
                 countEl.textContent = '0 pengguna';
                 totalEl.textContent = 'Rp0';
                 return;
@@ -2067,7 +2075,7 @@ Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis diang
             return `
             <div class="user-card ${isBL ? 'blacklisted' : ''}">
                 <div class="user-card-username">
-                    <svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;stroke:var(--g-blue);stroke-width:2.5;fill:none"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <i class="fa-solid fa-user fa-icon" aria-hidden="true" style="font-size:12px"></i>
                     <strong>${escapeHtml(u.username)}</strong>
                     ${isBL ? '<span class="user-card-blacklist-tag">BLACKLISTED</span>' : ''}
                 </div>
@@ -2080,7 +2088,7 @@ Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis diang
                     <span class="user-card-label">Password</span>
                     <span class="user-card-value">
                         <span class="user-card-pass" onclick="togglePassword(this, '${escapeHtml(u.password)}')" title="Klik untuk lihat/sembunyikan">
-                            <svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            <i class="fa-solid fa-eye fa-icon" aria-hidden="true"></i>
                             <span class="pass-text">••••••</span>
                         </span>
                     </span>
@@ -2105,11 +2113,11 @@ Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis diang
                 </div>
                 ${isBL
                     ? `<button class="btn-blacklist-user" style="background:var(--success-bg);border-color:var(--success-border);color:var(--success);" onclick="unblacklistUser('${escapeHtml(u.key)}')">
-                        <svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><polyline points="20 6 9 17 4 12"/></svg>
+                        <i class="fa-solid fa-user-check fa-icon" aria-hidden="true"></i>
                         Hapus dari Blacklist
                        </button>`
                     : `<button class="btn-blacklist-user" onclick="openBlacklistModal('${escapeHtml(u.key)}', '${escapeHtml(u.email)}', '${escapeHtml(u.username)}')">
-                        <svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+                        <i class="fa-solid fa-user-slash fa-icon" aria-hidden="true"></i>
                         Blacklist User Ini
                        </button>`
                 }
@@ -2250,7 +2258,7 @@ Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis diang
         const btn = document.getElementById('csSaveBtn');
         const original = btn.innerHTML;
         btn.disabled = true;
-        btn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;stroke:currentColor;stroke-width:2.5;fill:none;animation:spin 1s linear infinite"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg> Menyimpan...';
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-icon" aria-hidden="true" style="font-size:14px;animation:spin 1s linear infinite"></i> Menyimpan...';
         try {
             const updates = {};
             for (const n of [1, 2]) {
@@ -2456,7 +2464,7 @@ Kalau ada email yang muncul di dua list (baik &amp; jelek), email otomatis diang
             const summaryEl = document.getElementById('rekapSummary');
             summaryEl.innerHTML = `
                 <div class="rekap-summary-title">
-                    <svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><polyline points="20 6 9 17 4 12"/></svg>
+                    <i class="fa-solid fa-circle-check fa-icon" aria-hidden="true"></i>
                     Rekap Selesai Diproses
                 </div>
                 <div class="rekap-row"><span>Email disetujui</span><strong>${stats.approvedEmails}</strong></div>
