@@ -533,6 +533,12 @@ body {
 .wd-method-img img { max-width:86%; max-height:86%; width:auto; height:auto; object-fit:contain; pointer-events:none; user-select:none; -webkit-user-drag:none; }
 .wd-method-img.img-fail img { display:none; }
 .wd-method-img.img-fail::after { content:attr(data-name); font-size:13px; font-weight:800; color:var(--g-blue-dark); }
+.wd-method-wordmark { font-weight:900; letter-spacing:.04em; font-size:17px; }
+.wd-method-wordmark.dana-mark { color:#108EE9; }
+.wd-method-wordmark.qris-mark { color:#AD1457; letter-spacing:.12em; }
+.wd-method-wordmark strong { display:block; line-height:1; }
+.wd-method-card[data-method="dana"].active { border-color:#108EE9; box-shadow:0 0 0 3px rgba(16,142,233,.16), 0 10px 26px rgba(16,142,233,.18), 0 1px 0 #fff inset; }
+.wd-method-card[data-method="qris"].active { border-color:#E91E63; box-shadow:0 0 0 3px rgba(233,30,99,.14), 0 10px 26px rgba(233,30,99,.18), 0 1px 0 #fff inset; }
 .wd-method-name { font-size:10.5px; font-weight:700; letter-spacing:.04em; }
 .wd-check { position:absolute; top:6px; right:6px; width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg, var(--g-blue), var(--g-blue-dark)); box-shadow:0 3px 8px rgba(66,133,244,.45); transform:scale(0); opacity:0; transition:transform .3s cubic-bezier(.34,1.56,.64,1), opacity .2s ease; }
 .wd-check svg { width:11px; height:11px; stroke:#fff; stroke-width:3.2; fill:none; }
@@ -876,6 +882,23 @@ body { background:linear-gradient(180deg,#f6f8fc 0%,#eef3fb 100%); color:#202124
 .gmail-topbar .gmail-mark { width:38px;height:38px;border-radius:12px;background:#e8f0fe;color:#1a73e8;display:grid;place-items:center;font-size:19px; }
 .gmail-topbar strong { font-size:15px;color:#202124; }.gmail-topbar small { display:block;color:#5f6368;font-size:11px;margin-top:2px; }
 
+
+.fa-icon { display:inline-flex; align-items:center; justify-content:center; line-height:1; font-size:20px; width:1.25em; min-width:1.25em; vertical-align:-.08em; color:inherit; }
+button .fa-icon, .tab-btn .fa-icon, .nav-item .fa-icon { pointer-events:none; }
+.bottom-nav .fa-icon, .nav-btn .fa-icon, .nav-item .fa-icon { font-size:24px !important; }
+:is(.dash-stat-icon,.channel-icon,.dash-action-icon,.lb-modal-icon,.ref-modal-icon,.qris-upload-icon,.cs-modal-icon,.toast-icon,.wd-check,.cs-float-btn,.acc-avatar-edit,.qris-remove-btn,.overlay) .fa-icon { color:#fff; }
+i.fa-icon { display:inline-flex; align-items:center; justify-content:center; text-align:center; }
+/* ikon dashboard: ukuran seragam & rata tengah */
+#dashboardTab .fa-icon { width:1.25em; height:1.25em; min-width:1.25em; flex-shrink:0; vertical-align:middle; }
+#dashboardTab .dash-stat-icon .fa-icon { font-size:18px; }
+#dashboardTab .dash-action-icon .fa-icon { font-size:22px; }
+#dashboardTab .channel-icon .fa-icon { font-size:18px; }
+#dashboardTab .info-channels-title .fa-icon { font-size:14px; color:var(--g-blue); }
+#dashboardTab .channel-link > .fa-icon { font-size:13px; color:var(--text-muted); }
+.saldo-card .btn-history-inline .fa-icon { font-size:12px; }
+.bottom-nav .tab-btn { justify-content:center; align-items:center; }
+.bottom-nav .tab-btn .fa-icon { width:28px; height:26px; min-width:28px; }
+
 </style>
 <title>KirimGmail</title>
 <meta content="Setor Sekarang Dan Dapatkan Rewards" name="description"/>
@@ -896,10 +919,11 @@ body { background:linear-gradient(180deg,#f6f8fc 0%,#eef3fb 100%); color:#202124
 .ui-icon{width:1.12em;height:1.12em;display:inline-block;vertical-align:-.18em;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ui-icon.spin-icon{animation:spin .9s linear infinite}
 button .ui-icon{pointer-events:none}
-</style></head>
+</style><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
+</head>
 <body>
 <div class="loading-overlay" id="loadingOverlay">
-<svg aria-hidden="true" class="ui-icon spin-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 12a9 9 0 1 1-6.2-8.56"></path></svg> Memuat...
+<i class="fa-solid fa-spinner fa-spin fa-icon" aria-hidden="true"></i> Memuat...
 </div>
 <div class="container" id="authPage">
 
@@ -913,13 +937,13 @@ button .ui-icon{pointer-events:none}
 </div>
 </div>
 <div class="tab-bar">
-<button class="tab-btn active" onclick="switchAuth('login')"><svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><path d="m10 17 5-5-5-5"></path><path d="M15 12H3"></path></svg> Login</button>
-<button class="tab-btn" onclick="switchAuth('register')"><svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="10" cy="7" r="4"></circle><path d="M19 8v6M22 11h-6"></path></svg> Daftar</button>
+<button class="tab-btn active" onclick="switchAuth('login')"><i class="fa-solid fa-right-to-bracket fa-icon" aria-hidden="true"></i> Login</button>
+<button class="tab-btn" onclick="switchAuth('register')"><i class="fa-solid fa-user-plus fa-icon" aria-hidden="true"></i> Daftar</button>
 </div>
 <div class="liquid" id="loginForm" style="padding:20px;border-radius:20px;">
 <div class="form-group"><label>Username / Email</label><input autocomplete="username" id="loginEmail" placeholder="Masukkan username atau email" type="text"/></div>
 <div class="form-group"><label>Password</label><input id="loginPassword" placeholder="Password" type="password"/></div>
-<button class="btn" onclick="doLogin()"><svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><path d="m10 17 5-5-5-5"></path><path d="M15 12H3"></path></svg> Masuk</button>
+<button class="btn" onclick="doLogin()"><i class="fa-solid fa-right-to-bracket fa-icon" aria-hidden="true"></i> Masuk</button>
 </div>
 <div class="liquid hidden" id="registerForm" style="padding:20px;border-radius:20px;">
 <div id="regStepForm">
@@ -928,7 +952,7 @@ button .ui-icon{pointer-events:none}
 <div class="form-group"><label>Sandi</label><input autocomplete="new-password" id="regPassword" placeholder="Minimal 6 karakter" type="password"/></div>
 <div class="form-group"><label>Konfirmasi Sandi</label><input autocomplete="new-password" id="regConfirmPassword" placeholder="Ulangi sandi" type="password"/></div>
 <div class="form-group"><label>Referral <span style="font-weight:500;color:var(--text-muted);">(Opsional)</span></label><input id="regReferral" placeholder="Kode referral (jika ada)" type="text"/></div>
-<button class="btn" id="btnRegister" onclick="doRegister()"><svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="10" cy="7" r="4"></circle><path d="M19 8v6M22 11h-6"></path></svg> Daftar Sekarang</button>
+<button class="btn" id="btnRegister" onclick="doRegister()"><i class="fa-solid fa-user-plus fa-icon" aria-hidden="true"></i> Daftar Sekarang</button>
 </div>
 </div>
 <div class="status" id="authStatus"></div>
@@ -950,14 +974,14 @@ button .ui-icon{pointer-events:none}
 <div class="saldo-label">
 <span>Saldo</span>
 <span class="saldo-eye" id="saldoEye">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+<i class="fa-solid fa-eye fa-icon" aria-hidden="true"></i>
 </span>
 </div>
 <div class="saldo-value" id="saldoValue">Rp0</div>
 <div class="saldo-sub">
 <span>Rate : <span class="js-rate">Rp5.000</span> / Gmail</span>
 <button class="btn-history-inline" onclick="event.stopPropagation(); openBalHistory();">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+<i class="fa-solid fa-clock-rotate-left fa-icon" aria-hidden="true"></i>
                 Riwayat
             </button>
 </div>
@@ -965,28 +989,28 @@ button .ui-icon{pointer-events:none}
 <div class="page-tab" id="dashboardTab">
 <div class="dash-stats">
 <div class="dash-stat-card approved">
-<div class="dash-stat-icon"><svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.6L16.5 9"/></svg></div>
+<div class="dash-stat-icon"><i class="fa-solid fa-circle-check fa-icon" aria-hidden="true"></i></div>
 <div class="dash-stat-info">
 <div class="dash-stat-val" id="statApproved">0</div>
 <div class="dash-stat-label">Disetujui</div>
 </div>
 </div>
 <div class="dash-stat-card rejected" onclick="openRejectedEmails()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRejectedEmails();}" role="button" style="cursor:pointer;" tabindex="0">
-<div class="dash-stat-icon"><svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/><path d="m15 14 4 4m0-4-4 4"/></svg></div>
+<div class="dash-stat-icon"><i class="fa-solid fa-circle-xmark fa-icon" aria-hidden="true"></i></div>
 <div class="dash-stat-info">
 <div class="dash-stat-val" id="statRejected">0</div>
 <div class="dash-stat-label">Ditolak</div>
 </div>
 </div>
 <div class="dash-stat-card process">
-<div class="dash-stat-icon"><svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/><path d="M12 13v4m-2-2h4"/></svg></div>
+<div class="dash-stat-icon"><i class="fa-solid fa-spinner fa-spin fa-icon" aria-hidden="true"></i></div>
 <div class="dash-stat-info">
 <div class="dash-stat-val" id="statProcess">0</div>
 <div class="dash-stat-label">Diproses</div>
 </div>
 </div>
 <div class="dash-stat-card pending">
-<div class="dash-stat-icon"><svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/><circle cx="18" cy="16" r="3.5"/><path d="M18 14v2l1.2.8"/></svg></div>
+<div class="dash-stat-icon"><i class="fa-solid fa-clock fa-icon" aria-hidden="true"></i></div>
 <div class="dash-stat-info">
 <div class="dash-stat-val" id="statPending">0</div>
 <div class="dash-stat-label">Pending</div>
@@ -995,14 +1019,14 @@ button .ui-icon{pointer-events:none}
 </div>
 <div class="dash-action-row">
 <button class="dash-action-card lb-card-btn" onclick="openLbModal()">
-<div class="dash-action-icon lb-icon"><svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4"/></svg></div>
+<div class="dash-action-icon lb-icon"><i class="fa-solid fa-trophy fa-icon" aria-hidden="true"></i></div>
 <div class="dash-action-info">
 <div class="dash-action-title">Leaderboard</div>
 <div class="dash-action-sub">Top Setor</div>
 </div>
 </button>
 <button class="dash-action-card ref-card-btn" onclick="openRefModal()">
-<div class="dash-action-icon ref-icon"><svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M2 12h20M12 8H7a2.5 2.5 0 1 1 2.5-2.5C9.5 7 12 8 12 8Zm0 0h5a2.5 2.5 0 1 0-2.5-2.5C14.5 7 12 8 12 8Z"/></svg></div>
+<div class="dash-action-icon ref-icon"><i class="fa-solid fa-user-plus fa-icon" aria-hidden="true"></i></div>
 <div class="dash-action-info">
 <div class="dash-action-title">Referral</div>
 <div class="dash-action-sub">Ajak teman, dapat Rp250</div>
@@ -1012,35 +1036,35 @@ button .ui-icon{pointer-events:none}
 
 <div class="info-channels">
             <div class="info-channels-title">
-                <svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+                <i class="fa-solid fa-bullhorn fa-icon" aria-hidden="true"></i>
                 Info &amp; Komunitas
             </div>
             <a class="channel-link" href="https://t.me/kirimgmail_info" target="_blank" rel="noopener">
                 <div class="channel-icon info">
-                    <svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                    <i class="fa-solid fa-bullhorn fa-icon" aria-hidden="true"></i>
                 </div>
                 <div class="channel-body">
                     <div class="channel-name">CHANEL INFORMASI</div>
                     <div class="channel-sub">@kirimgmail_info • Update &amp; info terbaru</div>
                 </div>
-                <svg class="channel-arrow" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+                <i class="fa-solid fa-chevron-right fa-icon" aria-hidden="true"></i>
             </a>
             <a class="channel-link green" href="https://t.me/Freelanceilhambuzz" target="_blank" rel="noopener">
                 <div class="channel-icon community">
-                    <svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+                    <i class="fa-solid fa-users fa-icon" aria-hidden="true"></i>
                 </div>
                 <div class="channel-body">
                     <div class="channel-name">KOMUNITAS</div>
                     <div class="channel-sub">@Freelanceilhambuzz • Join komunitas freelance</div>
                 </div>
-                <svg class="channel-arrow" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+                <i class="fa-solid fa-chevron-right fa-icon" aria-hidden="true"></i>
             </a>
         </div>
 </div>
 <div class="hidden page-tab" id="submitTab">
 <div class="liquid" style="padding:20px;border-radius:20px;">
 <div class="blacklist-banner" id="blacklistBanner">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9"></circle><path d="m5.6 5.6 12.8 12.8"></path></svg>
+<i class="fa-solid fa-ban fa-icon" aria-hidden="true"></i>
 <div style="flex:1;">
 <strong>Akun Kamu Di-Blacklist</strong>
 <span>Kamu tidak bisa setor gmail lagi. Tapi kamu tetap bisa withdraw jika punya saldo.</span>
@@ -1048,7 +1072,7 @@ button .ui-icon{pointer-events:none}
 </div>
 </div>
 <div class="setor-closed-hint" id="setorClosedHint">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect height="11" rx="2" width="16" x="4" y="10"></rect><path d="M8 10V7a4 4 0 1 1 8 0v3"></path></svg>
+<i class="fa-solid fa-lock fa-icon" aria-hidden="true"></i>
 <span>Setoran sedang ditutup oleh admin.</span>
 </div>
 <div class="slot-info" id="slotInfo"><span id="slotInfoText">Tersisa 0 Slot</span><small id="slotInfoSub"></small></div>
@@ -1061,7 +1085,7 @@ email3@gmail.com"></textarea>
                     Bisa setor <strong>banyak email sekaligus</strong>. Tulis <strong>1 email per baris</strong>. Hanya <strong>@gmail.com</strong> yang valid. Reward <strong class="js-rate">Rp5.000</strong> per email yang disetujui.
                 </div>
 </div>
-<button class="btn" id="btnSubmit" onclick="submitContent()"><svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg> Kirim Setoran</button>
+<button class="btn" id="btnSubmit" onclick="submitContent()"><i class="fa-solid fa-paper-plane fa-icon" aria-hidden="true"></i> Kirim Setoran</button>
 <div class="status" id="submitStatus"></div>
 </div>
 <div class="rules-card" style="margin-top:16px;">
@@ -1076,7 +1100,7 @@ email3@gmail.com"></textarea>
                         <span class="pass-pill">
 <strong id="gmailPasswordValue">KEMZ#805</strong>
 <button class="btn-copy-pass" onclick="copyPassword(this)" type="button">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect height="13" rx="2" width="13" x="8" y="8"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
+<i class="fa-solid fa-copy fa-icon" aria-hidden="true"></i>
                                 SALIN PASSWORD
                             </button>
 </span>
@@ -1091,18 +1115,18 @@ email3@gmail.com"></textarea>
 </div>
 <div class="hidden page-tab" id="historyTab">
 <div class="info-box" id="historyInfo">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="M12 11v5m0-9h.01"></path></svg>
+<i class="fa-solid fa-circle-info fa-icon" aria-hidden="true"></i>
 <span>Belum ada setoran. Mulai kirim gmail pertama lu!</span>
 </div>
 <div id="historyList"></div>
 <button class="btn btn-secondary" id="btnRefresh" onclick="refreshStatus()" style="margin-top:16px;">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 7v5h-5M4 17v-5h5"></path><path d="M5.5 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.5-3"></path></svg> Refresh Status
+<i class="fa-solid fa-rotate fa-icon" aria-hidden="true"></i> Refresh Status
         </button>
 </div>
 <div class="hidden page-tab" id="withdrawTab">
 <div class="liquid" style="padding:20px;border-radius:20px;">
 <div class="wd-pending-warn hidden" id="wdPendingWarn">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z"></path><path d="M12 9v4m0 4h.01"></path></svg>
+<i class="fa-solid fa-triangle-exclamation fa-icon" aria-hidden="true"></i>
 <span>Kamu masih punya pengajuan WD yang pending. Tunggu sampai diproses admin sebelum ajukan lagi.</span>
 </div>
 <div class="form-group">
@@ -1110,22 +1134,32 @@ email3@gmail.com"></textarea>
 <div aria-labelledby="wdMethodLabel" class="wd-method-grid" role="radiogroup">
 <button aria-checked="true" aria-label="SEABANK" class="wd-method-card active" data-method="seabank" onclick="switchWdMethod('seabank')" role="radio" type="button">
 <span class="wd-method-img" data-name="SEABANK"><img alt="SEABANK" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('img-fail')" referrerpolicy="no-referrer" src="https://cdn.imagetourls.com/image/i1YT5IMJ.png"/></span>
-<span class="wd-method-name"></span>
-<span class="wd-check"><svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span class="wd-method-name">SEABANK</span>
+<span class="wd-check"><i class="fa-solid fa-check fa-icon" aria-hidden="true"></i></span>
 </button>
 <button aria-checked="false" aria-label="BRI" class="wd-method-card" data-method="bri" onclick="switchWdMethod('bri')" role="radio" type="button">
 <span class="wd-method-img" data-name="BRI"><img alt="BRI" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('img-fail')" referrerpolicy="no-referrer" src="https://cdn.imagetourls.com/image/1aIWQxitV.jpg"/></span>
-<span class="wd-method-name"></span>
-<span class="wd-check"><svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span class="wd-method-name">BRI</span>
+<span class="wd-check"><i class="fa-solid fa-check fa-icon" aria-hidden="true"></i></span>
 </button>
 <button aria-checked="false" aria-label="BCA" class="wd-method-card" data-method="bca" onclick="switchWdMethod('bca')" role="radio" type="button">
 <span class="wd-method-img" data-name="BCA"><img alt="BCA" decoding="async" loading="lazy" onerror="this.parentNode.classList.add('img-fail')" referrerpolicy="no-referrer" src="https://cdn.imagetourls.com/image/CSJDXXQ5.jpg"/></span>
-<span class="wd-method-name"></span>
-<span class="wd-check"><svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polyline points="20 6 9 17 4 12"/></svg></span>
+<span class="wd-method-name">BCA</span>
+<span class="wd-check"><i class="fa-solid fa-check fa-icon" aria-hidden="true"></i></span>
+</button>
+<button aria-checked="false" aria-label="DANA" class="wd-method-card" data-method="dana" onclick="switchWdMethod('dana')" role="radio" type="button">
+<span class="wd-method-img wd-method-wordmark dana-mark" data-name="DANA"><strong>DANA</strong></span>
+<span class="wd-method-name">DANA</span>
+<span class="wd-check"><i class="fa-solid fa-check fa-icon" aria-hidden="true"></i></span>
+</button>
+<button aria-checked="false" aria-label="QRIS" class="wd-method-card" data-method="qris" onclick="switchWdMethod('qris')" role="radio" type="button">
+<span class="wd-method-img wd-method-wordmark qris-mark" data-name="QRIS"><strong>QRIS</strong></span>
+<span class="wd-method-name">QRIS</span>
+<span class="wd-check"><i class="fa-solid fa-check fa-icon" aria-hidden="true"></i></span>
 </button>
 </div>
 <select aria-hidden="true" id="wdMethodSelect" onchange="switchWdMethod(this.value)" style="display:none" tabindex="-1">
-<option value="seabank" selected>SEABANK</option><option value="bri">BRI</option><option value="bca">BCA</option>
+<option value="seabank" selected>SEABANK</option><option value="bri">BRI</option><option value="bca">BCA</option><option value="dana">DANA</option><option value="qris">QRIS</option>
 </select>
 </div>
 <div class="form-group"><label>Jumlah Withdraw (Rp)</label><input id="wdAmount" min="10000" placeholder="Minimal 10000" type="number"/></div>
@@ -1139,14 +1173,14 @@ email3@gmail.com"></textarea>
 <div class="qris-upload" id="qrisUploadBox" onclick="document.getElementById('qrisFileInput').click()">
 <div id="qrisEmptyState">
 <div class="qris-upload-icon">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect height="18" rx="2" width="18" x="3" y="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg>
+<i class="fa-solid fa-qrcode fa-icon" aria-hidden="true"></i>
 </div>
 <div class="qris-upload-title">Tap untuk Upload QRIS</div>
 <div class="qris-upload-sub">Format: JPG, PNG</div>
 </div>
 <div class="hidden" id="qrisPreviewState" style="position:relative;">
 <button aria-label="Hapus" class="qris-remove-btn" onclick="event.stopPropagation(); removeQris();" type="button">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m18 6-12 12M6 6l12 12"></path></svg>
+<i class="fa-solid fa-xmark fa-icon" aria-hidden="true"></i>
 </button>
 <img alt="QRIS Preview" class="qris-preview" id="qrisPreviewImg" src="">
 <div class="qris-change-hint">Tap untuk ganti QRIS</div>
@@ -1158,7 +1192,7 @@ email3@gmail.com"></textarea>
                     </div>
 </div>
 </div>
-<button class="btn" id="btnWithdraw" onclick="submitWithdraw()"><svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="M12 11v5m0-9h.01"></path></svg> Ajukan Withdraw</button>
+<button class="btn" id="btnWithdraw" onclick="submitWithdraw()"><i class="fa-solid fa-money-bill-transfer fa-icon" aria-hidden="true"></i> Ajukan Withdraw</button>
 <div class="status" id="wdStatus"></div>
 </div>
 <div style="margin-top:28px;">
@@ -1171,7 +1205,7 @@ email3@gmail.com"></textarea>
 <div class="acc-avatar-wrap">
 <div class="acc-avatar" id="accAvatar">U</div>
 <button aria-label="Ganti Foto Profil" class="acc-avatar-edit" onclick="document.getElementById('accAvatarInput').click()">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="M12 11v5m0-9h.01"></path></svg>
+<i class="fa-solid fa-camera fa-icon" aria-hidden="true"></i>
 </button>
 <input accept="image/*" id="accAvatarInput" onchange="handleAvatarUpload(event)" style="display:none" type="file"/>
 </div>
@@ -1201,7 +1235,7 @@ email3@gmail.com"></textarea>
 <div class="status" id="pwStatus"></div>
 </div>
 <button class="btn btn-secondary" onclick="doLogout()">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="M12 11v5m0-9h.01"></path></svg>
+<i class="fa-solid fa-right-from-bracket fa-icon" aria-hidden="true"></i>
             Logout
         </button>
 </div>
@@ -1209,20 +1243,20 @@ email3@gmail.com"></textarea>
 <div class="toast-container" id="toastContainer"></div>
 <div class="bottom-nav-wrap hidden" id="bottomNavWrap">
 <nav class="bottom-nav" id="bottomNav">
-<button class="tab-btn active" data-tab="dashboard" onclick="switchDash('dashboard')"><svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="7" height="8" rx="1.2"/><rect x="14" y="3" width="7" height="5" rx="1.2"/><rect x="14" y="11" width="7" height="10" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/></svg>Dashboard</button>
-<button class="tab-btn" data-tab="history" onclick="switchDash('history')"><svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M3.5 8H6V5.5"/></svg>Riwayat</button>
-<button class="tab-btn tab-btn-center" data-tab="submit" onclick="switchDash('submit')"><svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 4.5 21 2l-2.5 17-5.2-5.2L10 21l-2-9-4-7.5Z"/><path d="m8 12 7-6"/></svg>Setor</button>
-<button class="tab-btn" data-tab="withdraw" onclick="switchDash('withdraw')"><svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="5" width="19" height="14" rx="2.2"/><path d="M2.5 9h19M16 14h2.5"/><path d="M6 5V3.5h12V5"/></svg>Withdraw</button>
-<button class="tab-btn" data-tab="account" onclick="switchDash('account')"><svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="3.7"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Akun</button>
+<button class="tab-btn active" data-tab="dashboard" onclick="switchDash('dashboard')"><i class="fa-solid fa-house fa-icon" aria-hidden="true"></i>Dashboard</button>
+<button class="tab-btn" data-tab="history" onclick="switchDash('history')"><i class="fa-solid fa-clock-rotate-left fa-icon" aria-hidden="true"></i>Riwayat</button>
+<button class="tab-btn tab-btn-center" data-tab="submit" onclick="switchDash('submit')"><i class="fa-solid fa-paper-plane fa-icon" aria-hidden="true"></i>Setor</button>
+<button class="tab-btn" data-tab="withdraw" onclick="switchDash('withdraw')"><i class="fa-solid fa-wallet fa-icon" aria-hidden="true"></i>Withdraw</button>
+<button class="tab-btn" data-tab="account" onclick="switchDash('account')"><i class="fa-solid fa-user fa-icon" aria-hidden="true"></i>Akun</button>
 </nav></div>
 <div class="lb-modal-overlay" id="lbModalOverlay" onclick="if(event.target===this) closeLbModal()">
 <div class="lb-modal">
 <div class="lb-modal-head">
 <button aria-label="Tutup" class="lb-modal-close" onclick="closeLbModal()">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m18 6-12 12M6 6l12 12"></path></svg>
+<i class="fa-solid fa-xmark fa-icon" aria-hidden="true"></i>
 </button>
 <div class="lb-modal-icon">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 0 1-10 0V4Z"></path><path d="M7 6H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4"></path></svg>
+<i class="fa-solid fa-trophy fa-icon" aria-hidden="true"></i>
 </div>
 <div class="lb-modal-title">Top Kontributor</div>
 <div class="lb-modal-sub">Peringkat berdasarkan email yang disetujui</div>
@@ -1235,7 +1269,7 @@ email3@gmail.com"></textarea>
 </div>
 <div class="lb-modal-body" id="lbUserList">
 <div class="lb-empty">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="M12 11v5m0-9h.01"></path></svg>
+<i class="fa-solid fa-spinner fa-spin fa-icon" aria-hidden="true"></i>
 <div class="lb-empty-title">Memuat data...</div>
 </div>
 </div>
@@ -1245,10 +1279,10 @@ email3@gmail.com"></textarea>
 <div class="ref-modal">
 <div class="ref-modal-head">
 <button aria-label="Tutup" class="ref-modal-close" onclick="closeRefModal()">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m18 6-12 12M6 6l12 12"></path></svg>
+<i class="fa-solid fa-xmark fa-icon" aria-hidden="true"></i>
 </button>
 <div class="ref-modal-icon">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect height="13" rx="2" width="18" x="3" y="8"></rect><path d="M12 8v13M2 12h20M12 8H7a2.5 2.5 0 1 1 2.5-2.5C9.5 7 12 8 12 8Zm0 0h5a2.5 2.5 0 1 0-2.5-2.5C14.5 7 12 8 12 8Z"></path></svg>
+<i class="fa-solid fa-user-plus fa-icon" aria-hidden="true"></i>
 </div>
 <div class="ref-modal-title">Program Referral</div>
 <div class="ref-modal-sub">Ajak teman, dapat <strong>Rp250</strong> per email disetujui!</div>
@@ -1261,7 +1295,7 @@ email3@gmail.com"></textarea>
 <div class="ref-link-box">
 <input class="ref-link-input" id="refLinkInput" readonly="" value=""/>
 <button class="ref-copy-btn" id="refCopyBtn" onclick="copyRefLink()">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect height="13" rx="2" width="13" x="8" y="8"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
+<i class="fa-solid fa-copy fa-icon" aria-hidden="true"></i>
                     Copy
                 </button>
 </div>
@@ -1285,7 +1319,7 @@ email3@gmail.com"></textarea>
 <div class="bal-modal">
 <div class="bal-modal-head">
 <button aria-label="Tutup" class="bal-modal-close" onclick="closeBalHistory()">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m18 6-12 12M6 6l12 12"></path></svg>
+<i class="fa-solid fa-xmark fa-icon" aria-hidden="true"></i>
 </button>
 <div class="bal-modal-title">Riwayat Saldo</div>
 <div class="bal-modal-sub">Catatan pemasukan saldo kamu</div>
@@ -1296,17 +1330,17 @@ email3@gmail.com"></textarea>
 </div>
 </div>
 <button aria-label="Hubungi CS" class="cs-float-btn login-pos" id="csFloatBtn" onclick="openCsModal()">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="4"></circle><path d="M5 21a7 7 0 0 1 14 0"></path></svg>
+<i class="fa-solid fa-headset fa-icon" aria-hidden="true"></i>
 </button>
 <div class="cs-modal-overlay" id="csModalOverlay" onclick="if(event.target===this) closeCsModal()">
 <div class="cs-modal">
 <div class="cs-modal-grabber"></div>
 <button aria-label="Tutup" class="cs-modal-close" onclick="closeCsModal()">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m18 6-12 12M6 6l12 12"></path></svg>
+<i class="fa-solid fa-xmark fa-icon" aria-hidden="true"></i>
 </button>
 <div class="cs-modal-header">
 <div class="cs-modal-icon">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="M12 11v5m0-9h.01"></path></svg>
+<i class="fa-solid fa-headset fa-icon" aria-hidden="true"></i>
 </div>
 <div>
 <div class="cs-modal-title">Hubungi Customer Service</div>
@@ -1321,7 +1355,7 @@ email3@gmail.com"></textarea>
 <div class="cs-option-handle" id="csHandle1">@ilhambuzz</div>
 </div>
 <div class="cs-option-arrow">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="4"></circle><path d="M5 21a7 7 0 0 1 14 0"></path></svg>
+<i class="fa-solid fa-chevron-right fa-icon" aria-hidden="true"></i>
 </div>
 </a>
 <a class="cs-option" href="https://t.me/ransdev" id="csOption2" rel="noopener" target="_blank">
@@ -1331,12 +1365,12 @@ email3@gmail.com"></textarea>
 <div class="cs-option-handle" id="csHandle2">@ransdev</div>
 </div>
 <div class="cs-option-arrow">
-<svg aria-hidden="true" class="ui-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="4"></circle><path d="M5 21a7 7 0 0 1 14 0"></path></svg>
+<i class="fa-solid fa-chevron-right fa-icon" aria-hidden="true"></i>
 </div>
 </a>
 </div>
 <div class="cs-modal-footer">
-            💬 Klik salah satu admin untuk langsung chat 
+            <i class="fa-solid fa-comments fa-icon" aria-hidden="true"></i> Klik salah satu admin untuk langsung chat 
         </div>
 </div>
 </div>
@@ -1462,8 +1496,8 @@ email3@gmail.com"></textarea>
         const isWarn = type === 'warn';
         toast.className = 'toast-modern' + (isWarn ? ' warn' : '');
         const iconSvg = isWarn
-            ? '<svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
-            : '<svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><polyline points="20 6 9 17 4 12"/></svg>';
+            ? '<i class="fa-solid fa-triangle-exclamation fa-icon" aria-hidden="true"></i>'
+            : '<i class="fa-solid fa-circle-check fa-icon" aria-hidden="true"></i>';
         toast.id = toastId;
         toast.innerHTML = `
             <div class="toast-icon">${iconSvg}</div>
@@ -1471,7 +1505,7 @@ email3@gmail.com"></textarea>
                 <div class="toast-title">${escapeHtml(title)}</div>
                 <div class="toast-msg">${escapeHtml(message)}</div>
             </div>
-            <button class="toast-close" aria-label="Tutup"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            <button class="toast-close" aria-label="Tutup"><i class="fa-solid fa-xmark fa-icon" aria-hidden="true"></i></button>
         `;
         container.appendChild(toast);
         const removeToast = () => {
@@ -1546,11 +1580,11 @@ email3@gmail.com"></textarea>
             if (saldoHidden) {
                 valueEl.textContent = '••••••';
                 valueEl.classList.add('hidden-balance');
-                eyeEl.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+                eyeEl.innerHTML = '<i class="fa-solid fa-eye-slash fa-icon" aria-hidden="true"></i>';
             } else {
                 valueEl.textContent = formatRupiah(userData?.saldo || 0);
                 valueEl.classList.remove('hidden-balance');
-                eyeEl.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+                eyeEl.innerHTML = '<i class="fa-solid fa-eye fa-icon" aria-hidden="true"></i>';
             }
             return;
         }
@@ -1586,7 +1620,7 @@ email3@gmail.com"></textarea>
             listEl.innerHTML = items.map((item, idx) => {
                 const date = new Date(item.createdAt).toLocaleString('id-ID', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
                 const isReff = item.type === 'referral';
-                const icon = isReff ? '🎁' : '📧';
+                const icon = isReff ? '<i class="fa-solid fa-gift fa-icon" aria-hidden="true"></i>' : '<i class="fa-solid fa-envelope fa-icon" aria-hidden="true"></i>';
                 const color = isReff ? 'var(--g-green-dark)' : 'var(--g-blue-dark)';
                 
                 return `<div class="bal-item" style="border-left: 4px solid ${color}; animation-delay:${idx * .04}s;">
@@ -1687,7 +1721,7 @@ email3@gmail.com"></textarea>
             }
             const original = btn.innerHTML;
             btn.classList.add('copied');
-            btn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><polyline points="20 6 9 17 4 12"/></svg> Copied';
+            btn.innerHTML = '<i class="fa-solid fa-check fa-icon" aria-hidden="true"></i> Copied';
             showToast('Link Disalin', 'Link referral berhasil disalin!');
             setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = original; }, 2000);
         } catch (e) {
@@ -1706,7 +1740,7 @@ email3@gmail.com"></textarea>
             }
             const original = btn.innerHTML;
             btn.classList.add('copied');
-            btn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><polyline points="20 6 9 17 4 12"/></svg> TERSALIN';
+            btn.innerHTML = '<i class="fa-solid fa-check fa-icon" aria-hidden="true"></i> TERSALIN';
             showToast('Password Disalin', 'Password Gmail berhasil disalin ke clipboard.');
             setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = original; }, 2000);
         } catch (e) { showToast('Gagal Menyalin', 'Browser tidak mengizinkan akses clipboard.'); }
@@ -1943,7 +1977,7 @@ email3@gmail.com"></textarea>
         if (arr.length === 0) {
             listEl.innerHTML = `
                 <div class="lb-empty">
-                    <svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style=""><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <i class="fa-solid fa-trophy fa-icon" aria-hidden="true"></i>
                     <div class="lb-empty-title">Belum ada data</div>
                     <div class="lb-empty-sub">Belum ada email yang disetujui pada periode ini.</div>
                 </div>`;
@@ -1956,9 +1990,9 @@ email3@gmail.com"></textarea>
             let rankDisplay = rank;
             let rankClass = '';
             
-            if (rank === 1) { rankDisplay = '🥇'; rankClass = 'rank-1'; }
-            else if (rank === 2) { rankDisplay = '🥈'; rankClass = 'rank-2'; }
-            else if (rank === 3) { rankDisplay = '🥉'; rankClass = 'rank-3'; }
+            if (rank === 1) { rankDisplay = '<i class="fa-solid fa-crown fa-icon" aria-hidden="true"></i>'; rankClass = 'rank-1'; }
+            else if (rank === 2) { rankDisplay = '<i class="fa-solid fa-medal fa-icon" aria-hidden="true"></i>'; rankClass = 'rank-2'; }
+            else if (rank === 3) { rankDisplay = '<i class="fa-solid fa-award fa-icon" aria-hidden="true"></i>'; rankClass = 'rank-3'; }
 
             const totalAllTime = allTimeStats[u.key] || 0;
             const level = getLevelInfo(totalAllTime);
@@ -2422,6 +2456,14 @@ email3@gmail.com"></textarea>
         });
         const methodSelect = document.getElementById('wdMethodSelect');
         if (methodSelect && methodSelect.value !== method) methodSelect.value = method;
+        const amountInput = document.getElementById('wdAmount');
+        const minimumWd = (method === 'dana' || method === 'qris') ? 5000 : 10000;
+        if (amountInput) {
+            amountInput.min = String(minimumWd);
+            amountInput.placeholder = 'Minimal ' + minimumWd.toLocaleString('id-ID');
+            const amountValue = Number(amountInput.value);
+            if (amountInput.value && amountValue > 0 && amountValue < minimumWd) amountInput.value = '';
+        }
         const qrisForm = document.getElementById('wdQrisForm');
         const accountForm = document.getElementById('wdDanaForm');
         const labels = {dana:'Nomor DANA',seabank:'Nomor Rekening SeaBank',bri:'Nomor Rekening BRI',bca:'Nomor Rekening BCA'};
@@ -2552,10 +2594,10 @@ email3@gmail.com"></textarea>
     initSwipeNavigation();
 
     function statusBadge(status) {
-        if (status === 'approved') return `<span class="badge-approved"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;stroke:currentColor;stroke-width:2.5;fill:none"><polyline points="20 6 9 17 4 12"/></svg> Disetujui</span>`;
-        if (status === 'rejected') return `<span class="badge-rejected"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;stroke:currentColor;stroke-width:2.5;fill:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Ditolak</span>`;
-        if (status === 'proses') return `<span class="badge-process"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;stroke:currentColor;stroke-width:2.5;fill:none"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Sedang Diproses</span>`;
-        return `<span class="badge-pending"><svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;stroke:currentColor;stroke-width:2.5;fill:none"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Pending</span>`;
+        if (status === 'approved') return `<span class="badge-approved"><i class="fa-solid fa-circle-check fa-icon" aria-hidden="true" style="font-size:12px"></i> Disetujui</span>`;
+        if (status === 'rejected') return `<span class="badge-rejected"><i class="fa-solid fa-circle-xmark fa-icon" aria-hidden="true" style="font-size:12px"></i> Ditolak</span>`;
+        if (status === 'proses') return `<span class="badge-process"><i class="fa-solid fa-spinner fa-spin fa-icon" aria-hidden="true" style="font-size:12px"></i> Sedang Diproses</span>`;
+        return `<span class="badge-pending"><i class="fa-solid fa-clock fa-icon" aria-hidden="true" style="font-size:12px"></i> Pending</span>`;
     }
 
     async function renderHistory() {
@@ -2566,13 +2608,13 @@ email3@gmail.com"></textarea>
             const snap = await get(query(ref(db, 'submissions'), orderByChild('userKey'), equalTo(currentUser.key)));
             if (!snap.exists()) {
                 info.style.display = 'flex';
-                info.innerHTML = `<svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;stroke:var(--g-blue);stroke-width:2;fill:none;flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>Belum ada setoran. Mulai kirim Gmail pertama lu!</span>`;
+                info.innerHTML = `<i class="fa-solid fa-circle-info fa-icon" aria-hidden="true" style="font-size:16px;flex-shrink:0;margin-top:2px"></i><span>Belum ada setoran. Mulai kirim Gmail pertama lu!</span>`;
                 list.innerHTML = ''; return;
             }
             const mySubs = Object.entries(snap.val()).filter(([id, sub]) => sub.userKey === currentUser.key).sort((a, b) => b[1].createdAt - a[1].createdAt);
             if (mySubs.length === 0) {
                 info.style.display = 'flex';
-                info.innerHTML = `<svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;stroke:var(--g-blue);stroke-width:2;fill:none;flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>Belum ada setoran. Mulai kirim Gmail pertama lu!</span>`;
+                info.innerHTML = `<i class="fa-solid fa-circle-info fa-icon" aria-hidden="true" style="font-size:16px;flex-shrink:0;margin-top:2px"></i><span>Belum ada setoran. Mulai kirim Gmail pertama lu!</span>`;
                 list.innerHTML = ''; return;
             }
             info.style.display = 'none';
@@ -2588,9 +2630,9 @@ email3@gmail.com"></textarea>
                 let countLabel = '';
                 if (count > 1) {
                     if (rejectedCount > 0 && approvedCount > 0) {
-                        countLabel = `<div class="history-count" style="background:var(--warning-bg);border-color:var(--warning-border);color:#b06000;">📧 ${approvedCount} disetujui • ${rejectedCount} ditolak</div>`;
+                        countLabel = `<div class="history-count" style="background:var(--warning-bg);border-color:var(--warning-border);color:#b06000;"><i class="fa-solid fa-envelope fa-icon" aria-hidden="true"></i> ${approvedCount} disetujui • ${rejectedCount} ditolak</div>`;
                     } else {
-                        countLabel = `<div class="history-count">📧 ${count} Email</div>`;
+                        countLabel = `<div class="history-count"><i class="fa-solid fa-envelope fa-icon" aria-hidden="true"></i> ${count} Email</div>`;
                     }
                 }
                 let rejectedEmailsHtml = '';
@@ -2675,9 +2717,9 @@ email3@gmail.com"></textarea>
 
     window.refreshStatus = async function() {
         const btn = document.getElementById('btnRefresh');
-        if (btn) { btn.disabled = true; btn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;animation:spin 1s linear infinite"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg> Mengecek...'; }
+        if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-icon" aria-hidden="true" style="font-size:16px;animation:spin 1s linear infinite"></i> Mengecek...'; }
         try { await renderHistory(); await renderWdHistory(); } catch (e) {}
-        finally { if (btn) { btn.disabled = false; btn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg> Refresh Status'; } }
+        finally { if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-rotate fa-icon" aria-hidden="true" style="font-size:16px"></i> Refresh Status'; } }
     };
 
     window.submitContent = async function() {
@@ -2697,7 +2739,7 @@ email3@gmail.com"></textarea>
         for (const em of emails) { const lower = em.toLowerCase(); if (seen.has(lower)) dups.push(em); seen.add(lower); }
         if (dups.length > 0) { status.textContent = `Email duplikat dalam setoran: ${dups.slice(0, 3).join(', ')}`; status.className = 'status show error'; return; }
         btn.disabled = true;
-        btn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;animation:spin 1s linear infinite"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg> Memeriksa...';
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-icon" aria-hidden="true" style="font-size:16px;animation:spin 1s linear infinite"></i> Memeriksa...';
         status.className = 'status'; status.textContent = '';
         try {
             // Cek ulang status setoran & rate langsung dari Firebase (bukan dari cache layar)
@@ -2733,14 +2775,14 @@ email3@gmail.com"></textarea>
                     status.textContent = 'Mohon Maaf Setoran Sudah Penuh';
                     status.className = 'status show error';
                     btn.disabled = false;
-                    btn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg> Kirim Setoran';
+                    btn.innerHTML = '<i class="fa-solid fa-paper-plane fa-icon" aria-hidden="true" style="font-size:16px"></i> Kirim Setoran';
                     return;
                 }
                 if (emails.length > freshSlots.remaining) {
                     status.textContent = `Slot tidak cukup. Tersisa ${freshSlots.remaining} Slot, sedangkan kamu mengirim ${emails.length} email.`;
                     status.className = 'status show error';
                     btn.disabled = false;
-                    btn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg> Kirim Setoran';
+                    btn.innerHTML = '<i class="fa-solid fa-paper-plane fa-icon" aria-hidden="true"></i> Kirim Setoran';
                     return;
                 }
             }
@@ -2749,10 +2791,10 @@ email3@gmail.com"></textarea>
                 status.textContent = `Email sudah pernah disetor (oleh kamu atau orang lain): ${conflicts.slice(0, 3).join(', ')}${conflicts.length > 3 ? '...' : ''}`;
                 status.className = 'status show error';
                 btn.disabled = false;
-                btn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg> Kirim Setoran';
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane fa-icon" aria-hidden="true"></i> Kirim Setoran';
                 return;
             }
-            btn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;animation:spin 1s linear infinite"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg> Mengirim...';
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-icon" aria-hidden="true" style="font-size:16px;animation:spin 1s linear infinite"></i> Mengirim...';
             const subId = Date.now().toString();
             const cleanContent = emails.join('\n');
             await set(ref(db, 'submissions/' + subId), {
@@ -2798,7 +2840,7 @@ email3@gmail.com"></textarea>
             }
         } finally {
             btn.disabled = false;
-            btn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg> Kirim Setoran';
+            btn.innerHTML = '<i class="fa-solid fa-paper-plane fa-icon" aria-hidden="true"></i> Kirim Setoran';
             applyJobStateToForm();
         }
     };
@@ -2809,7 +2851,8 @@ email3@gmail.com"></textarea>
         if (wdPendingCache) { status.textContent = 'Masih ada WD pending! Tunggu diproses admin dulu.'; status.className = 'status show error'; return; }
         const amount = parseInt(document.getElementById('wdAmount').value);
         if (!amount || amount <= 0) { status.textContent = 'Jumlah Withdraw tidak valid!'; status.className = 'status show error'; return; }
-        if (amount < 10000) { status.textContent = 'Minimal Withdraw adalah Rp10.000!'; status.className = 'status show error'; return; }
+        const minimumWd = (currentWdMethod === 'dana' || currentWdMethod === 'qris') ? 5000 : 10000;
+        if (amount < minimumWd) { status.textContent = `Minimal Withdraw ${currentWdMethod.toUpperCase()} adalah Rp${minimumWd.toLocaleString('id-ID')}!`; status.className = 'status show error'; return; }
         if (amount > userData.saldo) { status.textContent = `Saldo tidak cukup! Saldo: ${formatRupiah(userData.saldo)}`; status.className = 'status show error'; return; }
         let wallet = '', ownerName = '', method = currentWdMethod, qrisNote = '';
         if (currentWdMethod !== 'qris') {
@@ -2824,7 +2867,7 @@ email3@gmail.com"></textarea>
             qrisNote = 'QRIS_' + Date.now() + '.jpg';
         }
         btn.disabled = true;
-        btn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;animation:spin 1s linear infinite"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg> ' + (method === 'qris' ? 'Upload QRIS...' : 'Mengirim...');
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-icon" aria-hidden="true" style="font-size:16px;animation:spin 1s linear infinite"></i> ' + (method === 'qris' ? 'Upload QRIS...' : 'Mengirim...');
         const wdId = Date.now().toString();
         try {
             await set(ref(db, 'withdrawals/' + wdId), {
@@ -2895,7 +2938,7 @@ email3@gmail.com"></textarea>
             status.className = 'status show error';
         } finally {
             btn.disabled = false;
-            btn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none"><path d="M12 19V5M5 12l7-7 7 7"/></svg> Ajukan Withdraw';
+            btn.innerHTML = '<i class="fa-solid fa-money-bill-transfer fa-icon" aria-hidden="true" style="font-size:16px"></i> Ajukan Withdraw';
             updateWdUI();
         }
     };
